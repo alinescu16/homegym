@@ -24,6 +24,8 @@ Then open <http://localhost:4321>. The log is in `data-local`, inside this folde
 
 The exercise videos are on the branch `media`: write `MEDIA_DIR=media` in `.env`, then `npm run update-media`. They, and the body in the app, are made from [human-muscle-rig](https://github.com/robin38n/human-muscle-rig) © 2026 Robin Neubauer, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed, adapted from BodyParts3D © The Database Center for Life Science, CC BY 4.0. See [THIRD-PARTY.md](THIRD-PARTY.md).
 
+The code is under the [MIT licence](LICENSE); the body and the videos are not, see above.
+
 Claude is a trademark of Anthropic, which has no part in this project; its mark is from [simple-icons](https://github.com/simple-icons/simple-icons) (CC0).
 
 For who changes the code: [AGENTS.md](AGENTS.md).
