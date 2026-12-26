@@ -167,6 +167,10 @@ describe('update-media', () => {
 		const from = folder({ 'squat.jpg': 'a' });
 		expect(run(from)).toContain('Noi (1): squat.jpg');
 		expect(run(from)).toContain('Neschimbate: 1.');
+		const many = Array.from({ length: 11 }, (_, i) => [`e${i}.jpg`, `${i}`] as const);
+		const output = run(folder(Object.fromEntries(many)));
+		expect(output).toContain('Noi: 11.');
+		expect(output).not.toContain('e1.jpg');
 	});
 });
 

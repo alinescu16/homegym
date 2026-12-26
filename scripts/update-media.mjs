@@ -196,6 +196,10 @@ export function fetchMedia(url, dir) {
 	}
 }
 
+/** Many names say nothing: then only how many. @param {string[]} files */
+const named = (files) =>
+	files.length > 10 ? `: ${files.length}.` : ` (${files.length}): ${files.join(', ')}`;
+
 function main() {
 	const from = process.argv[2];
 	const path = from && typedPath(from);
@@ -212,8 +216,8 @@ function main() {
 		return;
 	}
 	const { added, replaced, same, refused } = result;
-	if (added.length) console.log(`Noi (${added.length}): ${added.join(', ')}`);
-	if (replaced.length) console.log(`Înlocuite (${replaced.length}): ${replaced.join(', ')}`);
+	if (added.length) console.log(`Noi${named(added)}`);
+	if (replaced.length) console.log(`Înlocuite${named(replaced)}`);
 	if (same.length) console.log(`Neschimbate: ${same.length}.`);
 	if (refused.length) {
 		console.error(`Refuzate (${refused.length}): ${refused.join(', ')}`);
