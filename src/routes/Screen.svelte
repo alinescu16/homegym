@@ -156,7 +156,11 @@
 			<div class="flex flex-wrap gap-3">
 				<ClaudeButton href="/completeaza" text="Sugestii" label="Sugestii pentru azi" />
 				{#if !hasSession}
-					<Button variant="secondary" href="/plan" class="grow border-input text-muted-foreground">
+					<Button
+						variant="secondary"
+						href="/plan"
+						class="grow border-input text-muted-foreground md:max-w-75"
+					>
 						Planifică o sesiune
 					</Button>
 				{/if}
