@@ -1,0 +1,349 @@
+@import '@ui-sdk/core/layer.css';
+@import '@fontsource-variable/geist/index.css';
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+	color-scheme: dark;
+
+	--background: oklch(0.16 0.004 260);
+	--foreground: oklch(0.965 0.003 260);
+	--card: oklch(0.205 0.005 260);
+	--card-foreground: var(--foreground);
+	--popover: oklch(0.23 0.006 260);
+	--popover-foreground: var(--foreground);
+	--muted: oklch(0.265 0.006 260);
+	--muted-foreground: oklch(0.74 0.01 260);
+	--secondary: oklch(0.265 0.006 260);
+	--secondary-foreground: var(--foreground);
+	--accent: oklch(0.265 0.006 260);
+	--accent-foreground: var(--foreground);
+	/* Amber: "do this now" or "running". One amber button per screen. */
+	--primary: oklch(0.82 0.15 80);
+	--primary-foreground: oklch(0.2 0.03 80);
+	--destructive: oklch(0.68 0.19 25);
+	/* Only for rest time. */
+	--rest: oklch(0.78 0.09 220);
+	/* A day with sets, and one with half an hour of them; text on both keeps 4.5:1. */
+	--day-active: oklch(0.33 0.055 80);
+	--day-full: oklch(0.53 0.11 75);
+	--border: oklch(0.31 0.006 260);
+	--input: oklch(0.52 0.008 260);
+	--ring: var(--primary);
+
+	/* What the tabs cover at the bottom of the window, and at the left of a wide one. */
+	--tabs-height: env(safe-area-inset-bottom, 0px);
+	--tabs-width: 0px;
+	/* The bar of the open entry: above the tabs on the phone, at the top on the tablet. */
+	--open-bottom: 0px;
+	--open-top: 0px;
+	/* A page's own button, above everything else at the bottom. */
+	--start-height: 0px;
+	/* The line about sets that wait for the laptop, above the tabs. */
+	--waiting-height: 0px;
+	--start-bottom: calc(var(--tabs-height) + var(--waiting-height));
+	/* The round button ("+" or "play"), above the tabs and the start bar. */
+	--add-height: 0px;
+	/* And another above it. */
+	--play-height: 0px;
+	--covered-height: calc(
+		var(--tabs-height) + var(--waiting-height) + var(--start-height) + var(--add-height) +
+			var(--play-height)
+	);
+}
+
+:root:has([data-shell='add']) {
+	--add-height: 4.75rem;
+}
+
+:root:has([data-shell='play']) {
+	--play-height: 4.75rem;
+}
+
+:root {
+	--page-width: 48rem;
+	/* The list of exercises, see `list-view.svelte.ts`. */
+	--per-row: 2;
+	--list-width: none;
+}
+
+:root:has([data-wide]:not([inert] *)) {
+	--page-width: 72rem;
+}
+
+@media (width >= 48rem) {
+	:root {
+		--per-row: 3;
+	}
+}
+
+@media (width >= 48rem) and (orientation: landscape) {
+	:root {
+		--per-row: 4;
+	}
+}
+
+:root[data-per-row='one'] {
+	--per-row: 1;
+	--list-width: 48rem;
+}
+
+:root:has([data-shell='waiting']) {
+	--waiting-height: 3rem;
+}
+
+:root:has([data-shell='start']) {
+	--start-height: 5.5rem;
+}
+
+/* The logging buttons, in place of the tabs. */
+:root:has([data-shell='actions']) {
+	--tabs-height: calc(8.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (width >= 48rem) {
+	:root:has([data-shell='tabs']) {
+		--tabs-width: 5rem;
+	}
+
+	:root:has([data-shell='open']) {
+		--open-top: 3.5rem;
+	}
+}
+
+@media (width < 48rem) {
+	:root:has([data-shell='tabs']) {
+		--tabs-height: calc(4rem + 1px + var(--open-bottom) + env(safe-area-inset-bottom, 0px));
+	}
+
+	:root:has([data-shell='open']) {
+		--open-bottom: 3.5rem;
+	}
+}
+
+@theme inline {
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-destructive: var(--destructive);
+	--color-rest: var(--rest);
+	--color-day-active: var(--day-active);
+	--color-day-full: var(--day-full);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+
+	--font-sans: 'Geist Variable', system-ui, sans-serif;
+
+	/* The whole scale; Tailwind's other sizes don't exist here. */
+	--text-*: initial;
+	--text-xs: 0.75rem;
+	--text-xs--line-height: 1rem;
+	--text-sm: 0.875rem;
+	--text-sm--line-height: 1.25rem;
+	--text-base: 1rem;
+	--text-base--line-height: 1.5rem;
+	--text-lg: 1.25rem;
+	--text-lg--line-height: 1.75rem;
+	--text-xl: 1.75rem;
+	--text-xl--line-height: 2.125rem;
+	--text-clock: 3.5rem;
+	--text-clock--line-height: 1.1;
+	/* The logging page, read from the floor: as large as "1:02:33" fits. */
+	--text-clock-lg: clamp(4rem, min(14dvh, 24vw), 8rem);
+	--text-clock-lg--line-height: 1;
+
+	--radius-*: initial;
+	--radius-sm: 0.5rem;
+	--radius-md: 0.5rem;
+	--radius-lg: 0.75rem;
+	--radius-xl: 0.75rem;
+}
+
+@layer base {
+	* {
+		border-color: var(--border);
+	}
+
+	html {
+		/* Keeps a focused element clear of the tabs. */
+		scroll-padding-top: var(--open-top);
+		scroll-padding-bottom: calc(var(--covered-height) + 1rem);
+		-webkit-tap-highlight-color: transparent;
+	}
+
+	body {
+		background: var(--background);
+		color: var(--foreground);
+		font-variant-numeric: tabular-nums;
+		-webkit-font-smoothing: antialiased;
+	}
+
+	a,
+	button {
+		touch-action: manipulation;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--ring);
+		outline-offset: 2px;
+	}
+}
+
+/* The screens beside the one that is shown, see `Screens.svelte`: drawn already, off the window. */
+[data-screen][inert] {
+	position: fixed;
+	inset: 0 0 0 var(--tabs-width);
+	overflow: hidden;
+	contain: strict;
+	background: var(--background);
+	--page-width: 48rem;
+}
+
+[data-screen][inert]:has([data-wide]) {
+	--page-width: 72rem;
+}
+
+[data-screen][data-side='before'] {
+	transform: translateX(-100%);
+	will-change: transform;
+}
+
+[data-screen][data-side='after'] {
+	transform: translateX(100%);
+	will-change: transform;
+}
+
+[data-screen][inert]:not([data-side]) {
+	/* Its background too: it lies over the one that is shown. */
+	visibility: hidden;
+}
+
+/* Between pages, see `transitions.ts`. What stays on screen has its own name, only for that time:
+   a name makes a stacking context. Under an open sheet nothing has one, or it would come above. */
+:root[data-transition]:not(:has([role='dialog'], [role='alertdialog'])) {
+	[data-shell='tabs'] {
+		view-transition-name: tabs;
+	}
+
+	[data-shell='open'] {
+		view-transition-name: open;
+	}
+
+	[data-shell='add'] {
+		view-transition-name: add;
+	}
+
+	[data-shell='waiting'] {
+		view-transition-name: waiting;
+	}
+
+	[data-shell='clock'] {
+		view-transition-name: clock;
+	}
+
+	[data-slot='toast-region'] {
+		view-transition-name: toasts;
+	}
+}
+
+::view-transition {
+	background: var(--background);
+}
+
+::view-transition-group(*) {
+	animation: none;
+}
+
+/* On both pages: only the new one, already in its place. */
+::view-transition-old(*) {
+	display: none;
+}
+
+::view-transition-new(*) {
+	animation: none;
+}
+
+/* On one of them. */
+::view-transition-old(*):only-child {
+	display: block;
+	animation: 180ms ease-out both fade-out;
+}
+
+::view-transition-new(*):only-child {
+	animation: 180ms ease-out both fade-in;
+}
+
+::view-transition-old(root) {
+	display: block;
+	animation: var(--page-time) ease-out both page-out;
+}
+
+::view-transition-new(root) {
+	animation: var(--page-time) ease-out both page-in;
+}
+
+:root {
+	--page-time: 180ms;
+	--page-from: 0px;
+	--page-to: 0px;
+}
+
+:root[data-transition='forward'] {
+	--page-time: 200ms;
+	--page-from: 1.5rem;
+	--page-to: -0.75rem;
+}
+
+:root[data-transition='back'] {
+	--page-time: 200ms;
+	--page-from: -0.75rem;
+	--page-to: 1.5rem;
+}
+
+@keyframes fade-in {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes fade-out {
+	to {
+		opacity: 0;
+	}
+}
+
+@keyframes page-in {
+	from {
+		opacity: 0;
+		transform: translateX(var(--page-from));
+	}
+}
+
+@keyframes page-out {
+	to {
+		opacity: 0;
+		transform: translateX(var(--page-to));
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation: none !important;
+		transition: none !important;
+	}
+}

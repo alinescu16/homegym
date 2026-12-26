@@ -1,0 +1,31 @@
+node_modules
+
+# Output
+/build
+/build-old
+/.updating
+/.next-version
+/.svelte-kit
+/test-results
+/playwright-report
+vite.config.ts.timestamp-*
+
+# Private
+/data-local
+/media/
+/docs/
+/.claude/
+/backups/
+*.bundle
+*.zip
+*.db
+*.db-*
+*.log
+.env
+.env.*
+!.env.example
+
+# Tools and OS
+/.superpowers
+.DS_Store
+Thumbs.db
