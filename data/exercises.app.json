@@ -4075,6 +4075,685 @@
    "rotation"
   ]
  },
+ "handrelease": {
+  "logType": "reps",
+  "load": "none",
+  "eachSide": false,
+  "sets": 3,
+  "targetLow": 5,
+  "targetHigh": 8,
+  "restS": 60,
+  "mainMuscles": [
+   "chest"
+  ],
+  "helpMuscles": [
+   "triceps",
+   "shoulders",
+   "core"
+  ],
+  "pattern": "push",
+  "heavy": false,
+  "explosive": false,
+  "countsSets": true,
+  "replaces": [
+   "diamond",
+   "handlepushup"
+  ]
+ },
+ "pronerow": {
+  "logType": "reps",
+  "load": "none",
+  "eachSide": false,
+  "sets": 3,
+  "targetLow": 8,
+  "targetHigh": 10,
+  "restS": 60,
+  "mainMuscles": [
+   "back"
+  ],
+  "helpMuscles": [
+   "shoulders"
+  ],
+  "pattern": "pull",
+  "heavy": false,
+  "explosive": false,
+  "countsSets": true,
+  "replaces": [
+   "bandrow"
+  ]
+ },
+ "swimmer": {
+  "logType": "reps",
+  "load": "none",
+  "eachSide": true,
+  "sets": 3,
+  "targetLow": 8,
+  "targetHigh": 8,
+  "restS": 45,
+  "mainMuscles": [
+   "back",
+   "glutes"
+  ],
+  "helpMuscles": [
+   "shoulders",
+   "hamstrings"
+  ],
+  "pattern": "core",
+  "heavy": false,
+  "explosive": false,
+  "countsSets": true,
+  "replaces": [
+   "superman",
+   "birddog"
+  ]
+ },
+ "windmill": {
+  "logType": "reps",
+  "load": "none",
+  "eachSide": true,
+  "sets": 2,
+  "targetLow": 8,
+  "targetHigh": 8,
+  "restS": 45,
+  "mainMuscles": [
+   "core"
+  ],
+  "helpMuscles": [
+   "hamstrings",
+   "glutes",
+   "shoulders"
+  ],
+  "pattern": "core",
+  "heavy": false,
+  "explosive": false,
+  "countsSets": true,
+  "replaces": []
+ },
+ "fwdlunge": {
+  "logType": "reps",
+  "load": "none",
+  "eachSide": true,
+  "sets": 3,
+  "targetLow": 8,
+  "targetHigh": 8,
+  "restS": 60,
+  "mainMuscles": [
+   "quads",
+   "glutes"
+  ],
+  "helpMuscles": [
+   "hamstrings",
+   "core"
+  ],
+  "pattern": "squat",
+  "heavy": false,
+  "explosive": false,
+  "countsSets": true,
+  "replaces": [
+   "lunge",
+   "bblunge"
+  ]
+ },
+ "squatbender": {
+  "logType": "reps",
+  "load": "none",
+  "eachSide": false,
+  "sets": 2,
+  "targetLow": 8,
+  "targetHigh": 8,
+  "restS": 60,
+  "mainMuscles": [
+   "quads",
+   "glutes"
+  ],
+  "helpMuscles": [
+   "hamstrings",
+   "core",
+   "back"
+  ],
+  "pattern": "squat",
+  "heavy": false,
+  "explosive": false,
+  "countsSets": true,
+  "replaces": [
+   "airsquat"
+  ]
+ },
+ "divebomber": {
+  "logType": "reps",
+  "load": "none",
+  "eachSide": false,
+  "sets": 3,
+  "targetLow": 5,
+  "targetHigh": 8,
+  "restS": 60,
+  "mainMuscles": [
+   "shoulders",
+   "chest"
+  ],
+  "helpMuscles": [
+   "triceps",
+   "core"
+  ],
+  "pattern": "push",
+  "heavy": false,
+  "explosive": false,
+  "countsSets": true,
+  "replaces": [
+   "pike"
+  ]
+ },
+ "pseudoplanche": {
+  "logType": "reps",
+  "load": "none",
+  "eachSide": false,
+  "sets": 3,
+  "targetLow": 5,
+  "targetHigh": 5,
+  "restS": 60,
+  "mainMuscles": [
+   "chest",
+   "shoulders"
+  ],
+  "helpMuscles": [
+   "triceps",
+   "core"
+  ],
+  "pattern": "push",
+  "heavy": false,
+  "explosive": false,
+  "countsSets": true,
+  "replaces": [
+   "pushup",
+   "handlepushup"
+  ]
+ },
+ "sidelunge": {
+  "logType": "reps",
+  "load": "none",
+  "eachSide": true,
+  "sets": 3,
+  "targetLow": 6,
+  "targetHigh": 6,
+  "restS": 60,
+  "mainMuscles": [
+   "glutes",
+   "quads"
+  ],
+  "helpMuscles": [
+   "hamstrings",
+   "core"
+  ],
+  "pattern": "squat",
+  "heavy": false,
+  "explosive": false,
+  "countsSets": true,
+  "replaces": [
+   "dbsidelunge"
+  ]
+ },
+ "splitjump": {
+  "logType": "reps",
+  "load": "none",
+  "eachSide": true,
+  "sets": 3,
+  "targetLow": 4,
+  "targetHigh": 4,
+  "restS": 120,
+  "mainMuscles": [
+   "quads",
+   "glutes"
+  ],
+  "helpMuscles": [
+   "calves",
+   "hamstrings",
+   "core"
+  ],
+  "pattern": "squat",
+  "heavy": false,
+  "explosive": true,
+  "countsSets": true,
+  "replaces": [
+   "squatjump"
+  ]
+ },
+ "lsit": {
+  "logType": "time",
+  "load": "none",
+  "eachSide": false,
+  "sets": 5,
+  "targetLow": 5,
+  "targetHigh": 10,
+  "restS": 45,
+  "mainMuscles": [
+   "core"
+  ],
+  "helpMuscles": [
+   "triceps",
+   "shoulders",
+   "quads"
+  ],
+  "pattern": "core",
+  "heavy": false,
+  "explosive": false,
+  "countsSets": true,
+  "replaces": [
+   "tucksit"
+  ]
+ },
+ "hollowrock": {
+  "logType": "reps",
+  "load": "none",
+  "eachSide": false,
+  "sets": 3,
+  "targetLow": 10,
+  "targetHigh": 10,
+  "restS": 45,
+  "mainMuscles": [
+   "core"
+  ],
+  "helpMuscles": [
+   "quads"
+  ],
+  "pattern": "core",
+  "heavy": false,
+  "explosive": false,
+  "countsSets": true,
+  "replaces": [
+   "hollow"
+  ]
+ },
+ "reverseplank": {
+  "logType": "time",
+  "load": "none",
+  "eachSide": false,
+  "sets": 3,
+  "targetLow": 15,
+  "targetHigh": 30,
+  "restS": 45,
+  "mainMuscles": [
+   "glutes"
+  ],
+  "helpMuscles": [
+   "hamstrings",
+   "back",
+   "shoulders",
+   "core"
+  ],
+  "pattern": "core",
+  "heavy": false,
+  "explosive": false,
+  "countsSets": true,
+  "replaces": [
+   "bridge"
+  ]
+ },
+ "bearplank": {
+  "logType": "time",
+  "load": "none",
+  "eachSide": false,
+  "sets": 3,
+  "targetLow": 15,
+  "targetHigh": 30,
+  "restS": 45,
+  "mainMuscles": [
+   "core"
+  ],
+  "helpMuscles": [
+   "shoulders",
+   "quads"
+  ],
+  "pattern": "core",
+  "heavy": false,
+  "explosive": false,
+  "countsSets": true,
+  "replaces": [
+   "plank"
+  ]
+ },
+ "slcalf": {
+  "logType": "reps",
+  "load": "none",
+  "eachSide": true,
+  "sets": 3,
+  "targetLow": 10,
+  "targetHigh": 10,
+  "restS": 60,
+  "mainMuscles": [
+   "calves"
+  ],
+  "helpMuscles": [],
+  "pattern": "other",
+  "heavy": false,
+  "explosive": false,
+  "countsSets": true,
+  "replaces": [
+   "calfraise",
+   "seatedcalf"
+  ]
+ },
+ "dbfwdlunge": {
+  "logType": "weight_reps",
+  "load": "dumbbell_pair",
+  "eachSide": true,
+  "sets": 3,
+  "targetLow": 8,
+  "targetHigh": 8,
+  "restS": 90,
+  "mainMuscles": [
+   "quads",
+   "glutes"
+  ],
+  "helpMuscles": [
+   "hamstrings",
+   "core",
+   "forearms"
+  ],
+  "pattern": "squat",
+  "heavy": false,
+  "explosive": false,
+  "countsSets": true,
+  "replaces": [
+   "lunge",
+   "bblunge",
+   "lmlunge"
+  ]
+ },
+ "dbsquatbender": {
+  "logType": "weight_reps",
+  "load": "dumbbell_pair",
+  "eachSide": false,
+  "sets": 3,
+  "targetLow": 6,
+  "targetHigh": 6,
+  "restS": 90,
+  "mainMuscles": [
+   "quads",
+   "glutes"
+  ],
+  "helpMuscles": [
+   "hamstrings",
+   "core",
+   "back",
+   "forearms"
+  ],
+  "pattern": "squat",
+  "heavy": false,
+  "explosive": false,
+  "countsSets": true,
+  "replaces": [
+   "dbsquat",
+   "dbrdl"
+  ]
+ },
+ "dbsidelunge": {
+  "logType": "weight_reps",
+  "load": "dumbbell_pair",
+  "eachSide": true,
+  "sets": 3,
+  "targetLow": 6,
+  "targetHigh": 6,
+  "restS": 90,
+  "mainMuscles": [
+   "glutes",
+   "quads"
+  ],
+  "helpMuscles": [
+   "hamstrings",
+   "core",
+   "forearms"
+  ],
+  "pattern": "squat",
+  "heavy": false,
+  "explosive": false,
+  "countsSets": true,
+  "replaces": [
+   "sidelunge"
+  ]
+ },
+ "curtsy": {
+  "logType": "reps",
+  "load": "none",
+  "eachSide": true,
+  "sets": 3,
+  "targetLow": 8,
+  "targetHigh": 8,
+  "restS": 60,
+  "mainMuscles": [
+   "glutes",
+   "quads"
+  ],
+  "helpMuscles": [
+   "hamstrings",
+   "core"
+  ],
+  "pattern": "squat",
+  "heavy": false,
+  "explosive": false,
+  "countsSets": true,
+  "replaces": [
+   "lunge"
+  ]
+ },
+ "jumpjack": {
+  "logType": "time",
+  "load": "none",
+  "eachSide": false,
+  "sets": 4,
+  "targetLow": 30,
+  "targetHigh": 30,
+  "restS": 30,
+  "mainMuscles": [
+   "calves",
+   "shoulders"
+  ],
+  "helpMuscles": [
+   "quads",
+   "glutes"
+  ],
+  "pattern": "cardio",
+  "heavy": false,
+  "explosive": false,
+  "countsSets": false,
+  "replaces": [
+   "rope",
+   "stepjack"
+  ]
+ },
+ "highjumper": {
+  "logType": "reps",
+  "load": "none",
+  "eachSide": false,
+  "sets": 3,
+  "targetLow": 5,
+  "targetHigh": 5,
+  "restS": 120,
+  "mainMuscles": [
+   "quads",
+   "glutes"
+  ],
+  "helpMuscles": [
+   "calves",
+   "shoulders",
+   "hamstrings"
+  ],
+  "pattern": "squat",
+  "heavy": false,
+  "explosive": true,
+  "countsSets": true,
+  "replaces": [
+   "squatjump"
+  ]
+ },
+ "fullburpee": {
+  "logType": "reps",
+  "load": "none",
+  "eachSide": false,
+  "sets": 4,
+  "targetLow": 5,
+  "targetHigh": 5,
+  "restS": 30,
+  "mainMuscles": [
+   "quads",
+   "glutes"
+  ],
+  "helpMuscles": [
+   "chest",
+   "shoulders",
+   "triceps",
+   "core",
+   "calves"
+  ],
+  "pattern": "cardio",
+  "heavy": false,
+  "explosive": false,
+  "countsSets": false,
+  "replaces": [
+   "burpee",
+   "updown"
+  ]
+ },
+ "plankjack": {
+  "logType": "time",
+  "load": "none",
+  "eachSide": false,
+  "sets": 3,
+  "targetLow": 20,
+  "targetHigh": 20,
+  "restS": 45,
+  "mainMuscles": [
+   "core"
+  ],
+  "helpMuscles": [
+   "shoulders",
+   "calves",
+   "glutes"
+  ],
+  "pattern": "core",
+  "heavy": false,
+  "explosive": false,
+  "countsSets": true,
+  "replaces": [
+   "plank",
+   "climber"
+  ]
+ },
+ "archer": {
+  "logType": "reps",
+  "load": "none",
+  "eachSide": true,
+  "sets": 3,
+  "targetLow": 4,
+  "targetHigh": 4,
+  "restS": 60,
+  "mainMuscles": [
+   "chest"
+  ],
+  "helpMuscles": [
+   "triceps",
+   "shoulders",
+   "core"
+  ],
+  "pattern": "push",
+  "heavy": false,
+  "explosive": false,
+  "countsSets": true,
+  "replaces": [
+   "handlepushup",
+   "diamond"
+  ]
+ },
+ "skater": {
+  "logType": "reps",
+  "load": "none",
+  "eachSide": true,
+  "sets": 3,
+  "targetLow": 8,
+  "targetHigh": 8,
+  "restS": 120,
+  "mainMuscles": [
+   "glutes",
+   "quads"
+  ],
+  "helpMuscles": [
+   "calves",
+   "hamstrings",
+   "core"
+  ],
+  "pattern": "squat",
+  "heavy": false,
+  "explosive": true,
+  "countsSets": true,
+  "replaces": [
+   "squatjump"
+  ]
+ },
+ "platetwist": {
+  "logType": "weight_reps",
+  "load": "plate",
+  "eachSide": true,
+  "sets": 3,
+  "targetLow": 10,
+  "targetHigh": 10,
+  "restS": 45,
+  "mainMuscles": [
+   "core"
+  ],
+  "helpMuscles": [
+   "shoulders"
+  ],
+  "pattern": "core",
+  "heavy": false,
+  "explosive": false,
+  "countsSets": true,
+  "replaces": [
+   "rotation"
+  ]
+ },
+ "revfly": {
+  "logType": "weight_reps",
+  "load": "dumbbell_pair",
+  "eachSide": false,
+  "sets": 3,
+  "targetLow": 12,
+  "targetHigh": 12,
+  "restS": 90,
+  "mainMuscles": [
+   "shoulders",
+   "back"
+  ],
+  "helpMuscles": [],
+  "pattern": "pull",
+  "heavy": false,
+  "explosive": false,
+  "countsSets": true,
+  "replaces": [
+   "pullapart",
+   "facepull",
+   "trxyfly",
+   "incliney"
+  ]
+ },
+ "dbfly": {
+  "logType": "weight_reps",
+  "load": "dumbbell_pair",
+  "eachSide": false,
+  "sets": 3,
+  "targetLow": 10,
+  "targetHigh": 12,
+  "restS": 90,
+  "mainMuscles": [
+   "chest"
+  ],
+  "helpMuscles": [
+   "shoulders"
+  ],
+  "pattern": "push",
+  "heavy": false,
+  "explosive": false,
+  "countsSets": true,
+  "replaces": []
+ },
  "elbowknee": {
   "logType": "reps",
   "load": "none",
@@ -4212,5 +4891,152 @@
   "explosive": true,
   "countsSets": true,
   "replaces": []
+ },
+ "neckext": {
+  "logType": "weight_reps",
+  "load": "neckstrap",
+  "eachSide": false,
+  "sets": 3,
+  "targetLow": 12,
+  "targetHigh": 15,
+  "restS": 90,
+  "mainMuscles": [
+   "neck"
+  ],
+  "helpMuscles": [
+   "back"
+  ],
+  "pattern": "other",
+  "heavy": false,
+  "explosive": false,
+  "countsSets": true,
+  "replaces": []
+ },
+ "neckextstand": {
+  "logType": "weight_reps",
+  "load": "neckstrap",
+  "eachSide": false,
+  "sets": 3,
+  "targetLow": 12,
+  "targetHigh": 15,
+  "restS": 90,
+  "mainMuscles": [
+   "neck"
+  ],
+  "helpMuscles": [
+   "back",
+   "hamstrings"
+  ],
+  "pattern": "other",
+  "heavy": false,
+  "explosive": false,
+  "countsSets": true,
+  "replaces": [
+   "neckext"
+  ]
+ },
+ "neckflex": {
+  "logType": "weight_reps",
+  "load": "neckstrap",
+  "eachSide": false,
+  "sets": 2,
+  "targetLow": 12,
+  "targetHigh": 15,
+  "restS": 90,
+  "mainMuscles": [
+   "neck"
+  ],
+  "helpMuscles": [
+   "core"
+  ],
+  "pattern": "other",
+  "heavy": false,
+  "explosive": false,
+  "countsSets": true,
+  "replaces": []
+ },
+ "neckside": {
+  "logType": "weight_reps",
+  "load": "neckstrap",
+  "eachSide": true,
+  "sets": 2,
+  "targetLow": 10,
+  "targetHigh": 12,
+  "restS": 90,
+  "mainMuscles": [
+   "neck"
+  ],
+  "helpMuscles": [],
+  "pattern": "other",
+  "heavy": false,
+  "explosive": false,
+  "countsSets": true,
+  "replaces": []
+ },
+ "wristroll": {
+  "logType": "weight_reps",
+  "load": "wristroller",
+  "eachSide": false,
+  "sets": 3,
+  "targetLow": 1,
+  "targetHigh": 1,
+  "restS": 60,
+  "mainMuscles": [
+   "forearms"
+  ],
+  "helpMuscles": [
+   "shoulders"
+  ],
+  "pattern": "arms",
+  "heavy": false,
+  "explosive": false,
+  "countsSets": true,
+  "replaces": [
+   "wristcurl",
+   "reversecurl"
+  ]
+ },
+ "wristrollup": {
+  "logType": "weight_reps",
+  "load": "wristroller",
+  "eachSide": false,
+  "sets": 3,
+  "targetLow": 1,
+  "targetHigh": 1,
+  "restS": 60,
+  "mainMuscles": [
+   "forearms"
+  ],
+  "helpMuscles": [
+   "biceps"
+  ],
+  "pattern": "arms",
+  "heavy": false,
+  "explosive": false,
+  "countsSets": true,
+  "replaces": [
+   "wristcurl"
+  ]
+ },
+ "wristrolllow": {
+  "logType": "weight_reps",
+  "load": "wristroller",
+  "eachSide": false,
+  "sets": 2,
+  "targetLow": 1,
+  "targetHigh": 1,
+  "restS": 60,
+  "mainMuscles": [
+   "forearms"
+  ],
+  "helpMuscles": [],
+  "pattern": "arms",
+  "heavy": false,
+  "explosive": false,
+  "countsSets": true,
+  "replaces": [
+   "wristroll",
+   "reversecurl"
+  ]
  }
 }

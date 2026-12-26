@@ -3508,9 +3508,9 @@
 		"dose": "3 × 6 each side",
 		"benefit": "Joins a turn of the trunk with a step up from the floor, so hips, trunk and shoulders learn to work together.",
 		"steps": [
-			"Kneel on both knees on a mat, turned to the right, with the plate low by the floor on that side.",
-			"Turn your trunk and sweep the plate in one arc up and overhead to the left while your right knee comes forward, until the right foot is flat on the floor.",
-			"Go back the same way, bring the plate low to the left and do the other side."
+			"Kneel on both knees on a mat, with the plate low in front of you, by the floor.",
+			"Turn your trunk and sweep the plate in one curve out to the left and overhead while your right knee comes forward, until the right foot is flat on the floor.",
+			"Go back the same way until the plate is in front of you again, then do the other side."
 		],
 		"easier": "A 2.5 or 5 kg plate, or no plate",
 		"harder": "A heavier plate, or a 3-second hold at the top",
@@ -3536,6 +3536,558 @@
 		],
 		"easier": "Make a smaller arc",
 		"harder": "A heavier plate",
+		"hiddenByDefault": false
+	},
+	"handrelease": {
+		"name": "Hand-release push-up",
+		"styles": [
+			"army",
+			"body"
+		],
+		"gear": [],
+		"area": "push",
+		"level": 2,
+		"dose": "3 × 5 to 8",
+		"benefit": "The push-up of the US Army fitness test. Every repetition starts from the floor, so you cannot cheat the depth.",
+		"steps": [
+			"Lower your whole body to the floor in one line.",
+			"Lift both hands off the floor for a moment, put them back and press up without letting the hips sag."
+		],
+		"easier": "Do it from the knees",
+		"harder": "Lower for 3 seconds",
+		"hiddenByDefault": false
+	},
+	"pronerow": {
+		"name": "Prone row",
+		"styles": [
+			"army",
+			"body"
+		],
+		"gear": [],
+		"area": "pull",
+		"level": 1,
+		"dose": "3 × 8 to 10",
+		"benefit": "Trains the muscles between the shoulder blades, which sitting leaves weak. From the Army preparation drill.",
+		"steps": [
+			"Lie on your front, arms stretched out past your head.",
+			"Lift your chest a little and pull your hands to your shoulders, elbows back. Hold, then stretch out again."
+		],
+		"easier": "Keep the chest on the floor",
+		"harder": "Hold 3 seconds",
+		"hiddenByDefault": false
+	},
+	"swimmer": {
+		"name": "Swimmer",
+		"styles": [
+			"army",
+			"body"
+		],
+		"gear": [],
+		"area": "pull",
+		"level": 1,
+		"dose": "3 × 8 each side",
+		"benefit": "Opposite arm and leg together teach your back and hips to work as a team.",
+		"steps": [
+			"Lie on your front, arms stretched out past your head.",
+			"Lift the left leg and the right arm, lower them with control, then change sides."
+		],
+		"easier": "Lift only the legs",
+		"harder": "Hold each lift 2 seconds",
+		"hiddenByDefault": false
+	},
+	"windmill": {
+		"name": "Windmill",
+		"styles": [
+			"army",
+			"func"
+		],
+		"gear": [],
+		"area": "whole",
+		"level": 1,
+		"dose": "2 × 8 each side, slow",
+		"benefit": "Turning and bending together loosens the back and hips. From the Army preparation drill.",
+		"steps": [
+			"Stand with your feet wide, arms out to the sides.",
+			"Push your hips back, turn, and bring one hand down towards the opposite foot while the other arm points up.",
+			"Stand up and change sides."
+		],
+		"easier": "Reach to the shin and bend the knees",
+		"harder": "Slower, with a pause at the bottom",
+		"hiddenByDefault": false
+	},
+	"fwdlunge": {
+		"name": "Forward lunge",
+		"styles": [
+			"army",
+			"body"
+		],
+		"gear": [],
+		"area": "legs",
+		"level": 2,
+		"dose": "3 × 8 each side",
+		"benefit": "Stopping your weight on one leg is what stairs and slopes ask of you.",
+		"steps": [
+			"Hands on your hips. Step forward and lower until the back knee is just above the floor.",
+			"Push off the front foot back to standing, then change legs."
+		],
+		"easier": "Shorter step, hold a wall",
+		"harder": "Dumbbells in your hands",
+		"hiddenByDefault": false
+	},
+	"squatbender": {
+		"name": "Squat bender",
+		"styles": [
+			"army",
+			"body"
+		],
+		"gear": [],
+		"area": "legs",
+		"level": 1,
+		"dose": "2 × 8, slow",
+		"benefit": "A squat and a hip hinge in one drill, a good warm-up before lifting.",
+		"steps": [
+			"Squat with your arms stretched out in front, then stand up.",
+			"Push your hips back and reach for your toes with a flat back, then stand up again."
+		],
+		"easier": "Squat to a bench, reach to the shins",
+		"harder": "Slower, 3 seconds down",
+		"hiddenByDefault": false
+	},
+	"divebomber": {
+		"name": "Dive bomber push-up",
+		"styles": [
+			"army",
+			"body"
+		],
+		"gear": [],
+		"area": "push",
+		"level": 3,
+		"dose": "3 × 5 to 8",
+		"benefit": "One long movement for shoulders and chest that also opens the back and hips.",
+		"steps": [
+			"Start with your hips high, arms and legs straight.",
+			"Bend the elbows and glide your chest forward just above the floor.",
+			"Finish with straight arms and your chest up, then push the hips back to the start."
+		],
+		"easier": "Knees on the floor",
+		"harder": "Go back the same way you came",
+		"hiddenByDefault": false
+	},
+	"pseudoplanche": {
+		"name": "Leaning push-up, hands low",
+		"styles": [
+			"body"
+		],
+		"gear": [],
+		"area": "push",
+		"level": 3,
+		"dose": "3 × 5",
+		"benefit": "The first step towards the planche. The lean makes a plain push-up much heavier.",
+		"steps": [
+			"Hands beside your lower ribs, fingers turned out.",
+			"Lean forward so your shoulders are in front of your hands, and keep that lean while you lower and press."
+		],
+		"easier": "Lean less",
+		"harder": "Hands closer to the hips",
+		"hiddenByDefault": false
+	},
+	"sidelunge": {
+		"name": "Side lunge",
+		"styles": [
+			"body",
+			"func"
+		],
+		"gear": [],
+		"area": "legs",
+		"level": 2,
+		"dose": "3 × 6 each side",
+		"benefit": "Strengthens the hips sideways, a direction most exercises leave out.",
+		"steps": [
+			"Stand with your feet wide, toes forward.",
+			"Push your hips back over one foot and bend that knee, the other leg stays straight. Push back and change sides."
+		],
+		"easier": "Go only halfway down",
+		"harder": "Go deeper, or hold a plate",
+		"hiddenByDefault": false
+	},
+	"splitjump": {
+		"name": "Jumping lunge",
+		"styles": [
+			"army",
+			"body",
+			"fast"
+		],
+		"gear": [],
+		"area": "legs",
+		"level": 3,
+		"dose": "3 × 4 each side, fast",
+		"benefit": "Leg power and fitness together, with no equipment.",
+		"steps": [
+			"Start low in a lunge.",
+			"Jump straight up, change legs in the air and land softly back in a lunge."
+		],
+		"easier": "Change legs with a step instead of a jump",
+		"harder": "Jump higher",
+		"hiddenByDefault": false
+	},
+	"lsit": {
+		"name": "L-sit on handles",
+		"styles": [
+			"body"
+		],
+		"gear": [
+			"handles"
+		],
+		"area": "core",
+		"level": 3,
+		"dose": "5 × 5 to 10 seconds",
+		"benefit": "A classic hold that joins strong arms with a strong trunk.",
+		"steps": [
+			"Sit between the handles with your legs straight.",
+			"Push down until your hips leave the floor, then lift both legs and hold."
+		],
+		"easier": "Tuck sit, or one leg at a time",
+		"harder": "Hold longer",
+		"hiddenByDefault": false
+	},
+	"hollowrock": {
+		"name": "Hollow rock",
+		"styles": [
+			"body"
+		],
+		"gear": [],
+		"area": "core",
+		"level": 3,
+		"dose": "3 × 10",
+		"benefit": "Keeps the whole trunk tight while you move, the base for many calisthenics skills.",
+		"steps": [
+			"Hollow position: lower back on the floor, arms and legs lifted.",
+			"Rock back and forth like a boat without changing your shape."
+		],
+		"easier": "Hollow hold without rocking",
+		"harder": "Longer sets",
+		"hiddenByDefault": false
+	},
+	"reverseplank": {
+		"name": "Reverse plank",
+		"styles": [
+			"body"
+		],
+		"gear": [],
+		"area": "core",
+		"level": 1,
+		"dose": "3 × 15 to 30 seconds",
+		"benefit": "Works the back of the body and opens the chest and shoulders after sitting.",
+		"steps": [
+			"Sit with straight legs, hands on the floor behind your hips.",
+			"Lift your hips until your body is one line from shoulders to heels. Hold."
+		],
+		"easier": "Bend the knees, feet flat",
+		"harder": "Lift one leg",
+		"hiddenByDefault": false
+	},
+	"bearplank": {
+		"name": "Bear plank",
+		"styles": [
+			"army",
+			"body"
+		],
+		"gear": [],
+		"area": "core",
+		"level": 1,
+		"dose": "3 × 15 to 30 seconds",
+		"benefit": "A short plank that teaches you to keep the back flat, gentle on the wrists and lower back.",
+		"steps": [
+			"On hands and knees, toes tucked under.",
+			"Lift the knees a hand width off the floor and hold, back flat."
+		],
+		"easier": "Shorter holds",
+		"harder": "Tap your shoulders one at a time",
+		"hiddenByDefault": false
+	},
+	"slcalf": {
+		"name": "Single-leg calf raise",
+		"styles": [
+			"body"
+		],
+		"gear": [],
+		"area": "legs",
+		"level": 2,
+		"dose": "3 × 10 each side",
+		"benefit": "Calves carry you on every step, and one leg at a time needs no weight.",
+		"steps": [
+			"Stand on one foot, fingertips on a wall.",
+			"Rise as high as you can, hold a moment and lower slowly."
+		],
+		"easier": "Both feet together",
+		"harder": "Hold a dumbbell",
+		"hiddenByDefault": false
+	},
+	"dbfwdlunge": {
+		"name": "Dumbbell forward lunge",
+		"styles": [
+			"fit",
+			"func",
+			"army"
+		],
+		"gear": [
+			"dumbbells"
+		],
+		"area": "legs",
+		"level": 2,
+		"dose": "3 × 8 each side",
+		"benefit": "The forward lunge with weight in your hands, for more strength in each leg.",
+		"steps": [
+			"Stand with a dumbbell in each hand, arms straight down.",
+			"Step forward and lower until the back knee is just above the floor.",
+			"Push off the front foot back to standing, then change legs."
+		],
+		"easier": "Forward lunge without weights",
+		"harder": "Heavier dumbbells, or 3 seconds down",
+		"hiddenByDefault": false
+	},
+	"dbsquatbender": {
+		"name": "Dumbbell squat bender",
+		"styles": [
+			"fit",
+			"func",
+			"army"
+		],
+		"gear": [
+			"dumbbells"
+		],
+		"area": "legs",
+		"level": 2,
+		"dose": "3 × 6, slow",
+		"benefit": "A squat and a hip hinge with weight, so one set trains the front and the back of the legs.",
+		"steps": [
+			"Hold the dumbbells beside your thighs. Squat, then stand up.",
+			"Push your hips back and slide the dumbbells down in front of your legs with a flat back, then stand up again."
+		],
+		"easier": "Squat bender without weights",
+		"harder": "Heavier dumbbells, or 3 seconds down",
+		"hiddenByDefault": false
+	},
+	"dbsidelunge": {
+		"name": "Dumbbell side lunge",
+		"styles": [
+			"fit",
+			"func"
+		],
+		"gear": [
+			"dumbbells"
+		],
+		"area": "legs",
+		"level": 2,
+		"dose": "3 × 6 each side",
+		"benefit": "Side to side strength that squats and forward lunges do not train.",
+		"steps": [
+			"Stand tall with a dumbbell in each hand.",
+			"Take a wide step to the side and sit back over that foot, with the dumbbells on both sides of it. The other leg stays straight.",
+			"Push off that foot back to standing, then do the other side."
+		],
+		"easier": "Side lunge without weights",
+		"harder": "Heavier dumbbells, or a pause at the bottom",
+		"hiddenByDefault": false
+	},
+	"curtsy": {
+		"name": "Curtsy lunge",
+		"styles": [
+			"body",
+			"func"
+		],
+		"gear": [],
+		"area": "legs",
+		"level": 2,
+		"dose": "3 × 8 each side",
+		"benefit": "Works the side of the hip that keeps your knees and pelvis steady when you walk.",
+		"steps": [
+			"Stand with your feet hip-width apart.",
+			"Step one foot back and across behind the other, and lower until the back knee is just above the floor.",
+			"Push through the front heel back to standing, then change legs."
+		],
+		"easier": "Smaller step, hold a wall",
+		"harder": "Dumbbells in your hands",
+		"hiddenByDefault": false
+	},
+	"jumpjack": {
+		"name": "Jumping jack",
+		"styles": [
+			"army",
+			"body"
+		],
+		"gear": [],
+		"area": "whole",
+		"level": 1,
+		"dose": "4 × 30 seconds",
+		"benefit": "The classic warm-up. It raises the heart rate quickly and needs no space.",
+		"steps": [
+			"Jump your feet apart while your arms go out and overhead.",
+			"Jump back together while your arms come down. Land softly on the balls of your feet."
+		],
+		"easier": "Step out to one side at a time",
+		"harder": "Faster, or 60 seconds at a time",
+		"hiddenByDefault": false
+	},
+	"highjumper": {
+		"name": "High jumper",
+		"styles": [
+			"army",
+			"fast"
+		],
+		"gear": [],
+		"area": "whole",
+		"level": 2,
+		"dose": "3 × 5, fast",
+		"benefit": "Army preparation drill for jumping and soft landings, with the arms helping.",
+		"steps": [
+			"Bend your knees and hips with your arms straight behind you.",
+			"Swing your arms forward and jump a little, then land back in the starting position.",
+			"Swing your arms overhead and jump high, then land softly again."
+		],
+		"easier": "Rise onto your toes instead of jumping",
+		"harder": "Jump higher on both jumps",
+		"hiddenByDefault": true
+	},
+	"fullburpee": {
+		"name": "Burpee",
+		"styles": [
+			"fast",
+			"army",
+			"body"
+		],
+		"gear": [],
+		"area": "whole",
+		"level": 3,
+		"dose": "4 × 5",
+		"benefit": "A squat, a push-up and a jump in one, so it trains strength and breath together.",
+		"steps": [
+			"Squat and put your hands on the floor.",
+			"Jump your feet back, lower your chest and push up again.",
+			"Jump your feet to your hands, then jump up with your arms overhead."
+		],
+		"easier": "Step back and leave out the push-up and the jump",
+		"harder": "More in 60 seconds",
+		"hiddenByDefault": false
+	},
+	"plankjack": {
+		"name": "Plank jack",
+		"styles": [
+			"army",
+			"body"
+		],
+		"gear": [],
+		"area": "core",
+		"level": 2,
+		"dose": "3 × 20 seconds",
+		"benefit": "Keeps the trunk still while the legs move fast.",
+		"steps": [
+			"Hold the top of a push-up with your body in one line.",
+			"Jump your feet apart and together again. Keep your hips level."
+		],
+		"easier": "Step one foot out at a time",
+		"harder": "40 seconds at a time",
+		"hiddenByDefault": false
+	},
+	"archer": {
+		"name": "Archer push-up",
+		"styles": [
+			"body"
+		],
+		"gear": [],
+		"area": "push",
+		"level": 3,
+		"dose": "3 × 4 each side",
+		"benefit": "Moves most of your weight to one arm, a step towards the one-arm push-up.",
+		"steps": [
+			"Take a push-up position with your hands very wide.",
+			"Lower your chest towards one hand while the other arm stays straight.",
+			"Push back to the middle, then do the other side."
+		],
+		"easier": "Do it from your knees",
+		"harder": "Slower, 3 seconds down",
+		"hiddenByDefault": false
+	},
+	"skater": {
+		"name": "Skater hop",
+		"styles": [
+			"fast",
+			"func"
+		],
+		"gear": [],
+		"area": "legs",
+		"level": 2,
+		"dose": "3 × 8 each side",
+		"benefit": "Explosive work to the side, which running and squats leave out.",
+		"steps": [
+			"Stand on one leg with the knee bent and the other foot behind you.",
+			"Push off to the side and land softly on the other leg, arms swinging across.",
+			"Settle for a moment, then jump back."
+		],
+		"easier": "Step from side to side without a jump",
+		"harder": "Jump further, or touch the floor",
+		"hiddenByDefault": false
+	},
+	"platetwist": {
+		"name": "Seated plate twist",
+		"styles": [
+			"fit",
+			"func"
+		],
+		"gear": [
+			"plate"
+		],
+		"area": "core",
+		"level": 2,
+		"dose": "3 × 10 each side",
+		"benefit": "Also called the Russian twist. Trains the muscles that turn the trunk.",
+		"steps": [
+			"Sit with your knees bent, lean back a little and hold a plate in front of your chest.",
+			"Turn your whole trunk and bring the plate next to one hip, then to the other. Keep your chest up."
+		],
+		"easier": "No plate, hands together",
+		"harder": "Feet off the floor",
+		"hiddenByDefault": false
+	},
+	"revfly": {
+		"name": "Bent-over reverse fly",
+		"styles": [
+			"fit"
+		],
+		"gear": [
+			"dumbbells"
+		],
+		"area": "pull",
+		"level": 1,
+		"dose": "3 × 12",
+		"benefit": "Light work for the muscles that keep your shoulders back.",
+		"steps": [
+			"Bend forward from the hips with a flat back, dumbbells hanging under your chest.",
+			"Raise your arms out to the sides with the elbows slightly bent, then lower slowly."
+		],
+		"easier": "Rest your chest on the incline bench",
+		"harder": "Hold the top for 2 seconds",
+		"hiddenByDefault": false
+	},
+	"dbfly": {
+		"name": "Dumbbell chest fly",
+		"styles": [
+			"fit"
+		],
+		"gear": [
+			"dumbbells",
+			"bench"
+		],
+		"area": "push",
+		"level": 2,
+		"dose": "3 × 10 to 12",
+		"benefit": "Trains the chest without tiring the triceps, so it fits well after presses.",
+		"steps": [
+			"Lie on the bench with the dumbbells above your chest, palms facing each other.",
+			"Open your arms wide with the elbows slightly bent, until you feel a stretch, then close them in the same arc."
+		],
+		"easier": "Do it on the floor, for a shorter way down",
+		"harder": "3 seconds down",
 		"hiddenByDefault": false
 	},
 	"elbowknee": {
@@ -3670,6 +4222,166 @@
 		],
 		"easier": "Landmine reverse lunge",
 		"harder": "No pause between repetitions",
+		"hiddenByDefault": false
+	},
+	"neckext": {
+		"name": "Seated neck extension with head strap",
+		"styles": [
+			"fit"
+		],
+		"gear": [
+			"neckstrap",
+			"plate",
+			"bench"
+		],
+		"area": "neck",
+		"level": 1,
+		"dose": "2 to 3 × 12 to 15, light",
+		"benefit": "Strengthens the muscles that hold your head up, useful if you sit at a screen a lot.",
+		"steps": [
+			"Sit on the edge of the bench, lean forward with a flat back and rest your hands on your thighs. The plate hangs freely between your knees.",
+			"Let your chin sink slowly towards your chest.",
+			"Lift your head until you look forward and a little down, pause, then lower slowly. Only the head moves."
+		],
+		"easier": "Strap without a plate",
+		"harder": "Hold the top for 3 seconds",
+		"hiddenByDefault": false
+	},
+	"neckextstand": {
+		"name": "Standing neck extension with head strap",
+		"styles": [
+			"fit"
+		],
+		"gear": [
+			"neckstrap",
+			"plate"
+		],
+		"area": "neck",
+		"level": 2,
+		"dose": "2 to 3 × 12 to 15, light",
+		"benefit": "The same lift without a bench. Your trunk learns to stay still while the head moves.",
+		"steps": [
+			"Stand wide, bend your knees a little, push your hips back and rest your hands on your thighs.",
+			"Keep your back flat. Lower your chin slowly, then lift your head until you look at the floor ahead of you.",
+			"No swinging. Take a smaller plate if you need to jerk it up."
+		],
+		"easier": "Seated neck extension with head strap",
+		"harder": "Slow, 3-second lowering",
+		"hiddenByDefault": false
+	},
+	"neckflex": {
+		"name": "Lying neck curl with head strap",
+		"styles": [
+			"fit"
+		],
+		"gear": [
+			"neckstrap",
+			"plate",
+			"bench"
+		],
+		"area": "neck",
+		"level": 2,
+		"dose": "2 × 12 to 15, very light",
+		"benefit": "Works the front of the neck, which almost no other exercise does.",
+		"steps": [
+			"Lie on your back with your shoulders on the bench and your head just past the end. The straps run past your ears and the plate hangs behind your head.",
+			"Tuck your chin, then curl your head towards your chest. Your shoulders stay on the bench.",
+			"Lower slowly until your head is level with your body. Don’t let it drop further back."
+		],
+		"easier": "No plate, only the weight of your head",
+		"harder": "Hold the top for 3 seconds",
+		"hiddenByDefault": false
+	},
+	"neckside": {
+		"name": "Side-lying neck raise with head strap",
+		"styles": [
+			"fit"
+		],
+		"gear": [
+			"neckstrap",
+			"plate",
+			"bench"
+		],
+		"area": "neck",
+		"level": 2,
+		"dose": "2 × 10 to 12 each side, very light",
+		"benefit": "Trains the side of the neck, so the neck is strong in every direction.",
+		"steps": [
+			"Lie on your side with your shoulder at the end of the bench and your head past it. Turn the band so the straps hang in front of your face and behind your head.",
+			"Lift your head sideways towards the upper shoulder. Don’t turn your face.",
+			"Lower slowly to just below level. Do both sides."
+		],
+		"easier": "No plate, only the weight of your head",
+		"harder": "Hold the top for 3 seconds",
+		"hiddenByDefault": false
+	},
+	"wristroll": {
+		"name": "Wrist roller, arms straight",
+		"styles": [
+			"fit",
+			"func"
+		],
+		"gear": [
+			"wristroller",
+			"plate"
+		],
+		"area": "arms",
+		"level": 2,
+		"dose": "2 to 3 × up and down",
+		"benefit": "Builds forearms and a grip that lasts, for deadlifts, rows and carries.",
+		"steps": [
+			"Hold the roller in front of your chest with straight arms, palms down, the plate hanging from the rope.",
+			"Roll the rope up by bending one wrist back, then the other, in long turns.",
+			"When the plate is up, lower it the same way, slowly. Never let it drop."
+		],
+		"easier": "Wrist roller, arms low",
+		"harder": "A heavier plate, at most 18 kg on this roller",
+		"hiddenByDefault": false
+	},
+	"wristrollup": {
+		"name": "Wrist roller, palms up",
+		"styles": [
+			"fit",
+			"func"
+		],
+		"gear": [
+			"wristroller",
+			"plate"
+		],
+		"area": "arms",
+		"level": 2,
+		"dose": "2 to 3 × up and down",
+		"benefit": "Trains the muscles that close your hand and bend your wrist.",
+		"steps": [
+			"Keep your elbows bent at your sides and hold the roller with your palms up.",
+			"Curl one wrist up, then the other, to roll the rope onto the roller.",
+			"Lower the plate with the same turns, slowly."
+		],
+		"easier": "A lighter plate",
+		"harder": "Two rounds without putting the plate down",
+		"hiddenByDefault": false
+	},
+	"wristrolllow": {
+		"name": "Wrist roller, arms low",
+		"styles": [
+			"fit",
+			"func"
+		],
+		"gear": [
+			"wristroller",
+			"plate"
+		],
+		"area": "arms",
+		"level": 1,
+		"dose": "2 × up and down, light",
+		"benefit": "The easiest way to start: your shoulders don’t have to hold the weight up.",
+		"steps": [
+			"Stand tall and hold the roller in front of your hips, palms down, arms almost straight.",
+			"Roll the plate up with long turns, one wrist at a time.",
+			"Lower it slowly the same way. Keep your feet apart, away from the plate."
+		],
+		"easier": "The roller with the smallest plate",
+		"harder": "Wrist roller, arms straight",
 		"hiddenByDefault": false
 	}
 }

@@ -257,8 +257,8 @@ test.describe('list', () => {
 
 	test('hidden ones are found under their filter', async ({ page }) => {
 		await open(page, `${LIST}?ascunse=1`);
-		await expect(main(page).getByRole('status')).toHaveText('22 de exerciții');
-		await expect(rows(page)).toHaveCount(22);
+		await expect(main(page).getByRole('status')).toHaveText('23 de exerciții');
+		await expect(rows(page)).toHaveCount(23);
 		for (const found of await rows(page).all()) await expect(found).toContainText('Ascuns');
 	});
 
@@ -280,7 +280,7 @@ test.describe('list', () => {
 		await open(page, `${LIST}?q=goblet`);
 		const card = row(page, 'Landmine goblet squat');
 		const line = page.getByRole('button', { name: /exerciții ascunse$/ });
-		await expect(line).toHaveText('22 de exerciții ascunse');
+		await expect(line).toHaveText('23 de exerciții ascunse');
 		await push(page, card, 0.2);
 		await expect(card).toBeVisible();
 		expect(isHidden()).toBeNull();
@@ -296,19 +296,19 @@ test.describe('list', () => {
 		await expect(card).toHaveCount(0);
 		await expect.poll(isHidden).toBe(1);
 		await open(page, LIST);
-		await expect(line).toHaveText('23 de exerciții ascunse');
+		await expect(line).toHaveText('24 de exerciții ascunse');
 		await line.tap();
 		await expect(page).toHaveURL(`${LIST}?ascunse=1`);
-		await expect(rows(page)).toHaveCount(23);
+		await expect(rows(page)).toHaveCount(24);
 		await expectAccessible(page);
 		await push(page, card, 0.6);
 		await expect(card).toHaveCount(0);
 		await expect.poll(isHidden).toBe(0);
 		const again = page.getByRole('button', { name: /^Arată din nou/ });
 		await again.first().tap();
-		await expect(rows(page)).toHaveCount(21);
+		await expect(rows(page)).toHaveCount(22);
 		await page.getByRole('button', { name: /^Filtre/ }).tap();
-		await expect(page.getByRole('switch', { name: 'Ascunse (21)' })).toBeChecked();
+		await expect(page.getByRole('switch', { name: 'Ascunse (22)' })).toBeChecked();
 	});
 
 	test('no hidden ones are said to be none, and to the left the screen changes', async ({

@@ -1573,11 +1573,11 @@
   "harder": "Explosive push-up"
  },
  "platekneel": {
-  "benefit": "Unește răsucirea trunchiului cu un pas de pe podea, ca șoldurile, trunchiul și umerii să învețe să lucreze împreună.",
+  "benefit": "Leagă răsucirea trunchiului de un pas de pe podea, ca șoldurile, trunchiul și umerii să învețe să lucreze împreună.",
   "steps": [
-   "Stai pe ambii genunchi, pe o saltea, întors spre dreapta, cu discul jos, lângă podea, pe partea aceea.",
-   "Răsucește trunchiul și du discul într-un singur arc, în sus și deasupra capului, spre stânga, în timp ce genunchiul drept vine în față, până când talpa dreaptă stă lipită de podea.",
-   "Revino pe același drum, coboară discul spre stânga și fă cealaltă parte."
+   "Stai pe ambii genunchi, pe o saltea, cu discul jos în fața ta, lângă podea.",
+   "Răsucește trunchiul și du discul într-un singur arc, spre stânga și deasupra capului, în timp ce genunchiul drept vine în față, până când talpa dreaptă stă lipită de podea.",
+   "Revino pe același drum până când discul e din nou în fața ta, apoi fă partea cealaltă."
   ],
   "easier": "Un disc de 2,5 sau 5 kg ori fără disc",
   "harder": "Un disc mai greu sau 3 secunde de menținere sus"
@@ -1591,6 +1591,267 @@
   ],
   "easier": "Fă un arc mai mic",
   "harder": "Un disc mai greu"
+ },
+ "handrelease": {
+  "benefit": "Flotarea din testul fizic al armatei americane. Fiecare repetare pornește de pe podea, așa că nu poți trișa la adâncime.",
+  "steps": [
+   "Coboară tot corpul pe podea, în linie dreaptă.",
+   "Ridică o clipă mâinile de pe podea, pune-le la loc și împinge în sus fără să lași șoldurile să cadă."
+  ],
+  "easier": "Fă-l din genunchi",
+  "harder": "Coboară în 3 secunde"
+ },
+ "pronerow": {
+  "benefit": "Antrenează mușchii dintre omoplați, pe care statul pe scaun îi slăbește. Vine din încălzirea armatei americane.",
+  "steps": [
+   "Întinde-te pe burtă, cu brațele întinse dincolo de cap.",
+   "Ridică puțin pieptul și trage mâinile spre umeri, cu coatele în spate. Menține, apoi întinde din nou brațele."
+  ],
+  "easier": "Ține pieptul pe podea",
+  "harder": "Menține 3 secunde"
+ },
+ "swimmer": {
+  "benefit": "Brațul și piciorul opus lucrează împreună și învață spatele și șoldurile să facă echipă.",
+  "steps": [
+   "Întinde-te pe burtă, cu brațele întinse dincolo de cap.",
+   "Ridică piciorul stâng și brațul drept, coboară-le controlat, apoi schimbă partea."
+  ],
+  "easier": "Ridică doar picioarele",
+  "harder": "Menține fiecare ridicare 2 secunde"
+ },
+ "windmill": {
+  "benefit": "Răsucirea împreună cu aplecarea dezmorțesc spatele și șoldurile. Vine din încălzirea armatei americane.",
+  "steps": [
+   "Stai cu picioarele depărtate și brațele întinse în lateral.",
+   "Împinge șoldurile în spate, răsucește-te și du o mână spre piciorul opus, în timp ce cealaltă arată în sus.",
+   "Ridică-te și schimbă partea."
+  ],
+  "easier": "Coboară mâna până la tibie și îndoaie genunchii",
+  "harder": "Mai lent, cu o pauză jos"
+ },
+ "fwdlunge": {
+  "benefit": "Să-ți oprești greutatea pe un singur picior este exact ce îți cer scările și pantele.",
+  "steps": [
+   "Mâinile pe șolduri. Fă un pas în față și coboară până când genunchiul din spate ajunge puțin deasupra podelei.",
+   "Împinge în piciorul din față ca să revii în picioare, apoi schimbă piciorul."
+  ],
+  "easier": "Pas mai scurt, cu o mână pe perete",
+  "harder": "Cu gantere în mâini"
+ },
+ "squatbender": {
+  "benefit": "O genuflexiune și o aplecare din șolduri într-un singur exercițiu, bun ca încălzire înainte de greutăți.",
+  "steps": [
+   "Fă o genuflexiune cu brațele întinse în față, apoi ridică-te.",
+   "Împinge șoldurile în spate și întinde mâinile spre vârfuri, cu spatele drept, apoi ridică-te din nou."
+  ],
+  "easier": "Genuflexiune până la bancă, mâinile până la tibii",
+  "harder": "Mai lent, 3 secunde la coborâre"
+ },
+ "divebomber": {
+  "benefit": "O singură mișcare lungă pentru umeri și piept, care deschide și spatele, și șoldurile.",
+  "steps": [
+   "Pornește cu șoldurile sus, brațele și picioarele întinse.",
+   "Îndoaie coatele și du pieptul în față, chiar deasupra podelei.",
+   "Termină cu brațele întinse și pieptul sus, apoi împinge șoldurile înapoi la început."
+  ],
+  "easier": "Cu genunchii pe podea",
+  "harder": "Întoarce-te pe același drum"
+ },
+ "pseudoplanche": {
+  "benefit": "Primul pas spre planche. Aplecarea în față face o flotare simplă mult mai grea.",
+  "steps": [
+   "Mâinile lângă coastele de jos, cu degetele spre exterior.",
+   "Apleacă-te în față până când umerii trec de mâini și păstrează aplecarea cât cobori și împingi."
+  ],
+  "easier": "Apleacă-te mai puțin",
+  "harder": "Mâinile mai aproape de șolduri"
+ },
+ "sidelunge": {
+  "benefit": "Întărește șoldurile în lateral, o direcție pe care cele mai multe exerciții o lasă deoparte.",
+  "steps": [
+   "Stai cu picioarele depărtate, vârfurile în față.",
+   "Împinge șoldurile în spate peste un picior și îndoaie genunchiul acela, celălalt picior rămâne întins. Împinge înapoi și schimbă partea."
+  ],
+  "easier": "Coboară doar pe jumătate",
+  "harder": "Coboară mai mult sau ține un disc"
+ },
+ "splitjump": {
+  "benefit": "Putere în picioare și condiție fizică împreună, fără echipament.",
+  "steps": [
+   "Pornește de jos, din fandare.",
+   "Sari drept în sus, schimbă picioarele în aer și aterizează ușor, din nou în fandare."
+  ],
+  "easier": "Schimbă picioarele cu un pas, fără săritură",
+  "harder": "Sari mai sus"
+ },
+ "lsit": {
+  "benefit": "O poziție clasică, ce leagă brațele puternice de un trunchi puternic.",
+  "steps": [
+   "Așază-te între mânere, cu picioarele întinse.",
+   "Împinge în jos până se ridică șoldurile, apoi ridică ambele picioare și menține."
+  ],
+  "easier": "Cu genunchii strânși sau câte un picior pe rând",
+  "harder": "Menține mai mult"
+ },
+ "hollowrock": {
+  "benefit": "Ține tot trunchiul încordat în timp ce te miști, baza multor mișcări de calistenice.",
+  "steps": [
+   "Poziția hollow: zona lombară pe podea, brațele și picioarele ridicate.",
+   "Leagănă-te în față și în spate ca o barcă, fără să schimbi forma corpului."
+  ],
+  "easier": "Hollow hold, fără legănat",
+  "harder": "Serii mai lungi"
+ },
+ "reverseplank": {
+  "benefit": "Lucrează partea din spate a corpului și deschide pieptul și umerii după ce ai stat jos.",
+  "steps": [
+   "Așază-te cu picioarele întinse și mâinile pe podea, în spatele șoldurilor.",
+   "Ridică șoldurile până când corpul e o linie dreaptă de la umeri la călcâie. Menține."
+  ],
+  "easier": "Îndoaie genunchii, cu tălpile pe podea",
+  "harder": "Ridică un picior"
+ },
+ "bearplank": {
+  "benefit": "Un plank scurt care te învață să ții spatele drept, blând cu încheieturile și cu zona lombară.",
+  "steps": [
+   "Pe mâini și genunchi, cu vârfurile picioarelor sprijinite.",
+   "Ridică genunchii cât un lat de palmă de la podea și menține, cu spatele drept."
+  ],
+  "easier": "Menține mai puțin",
+  "harder": "Atinge-ți umerii, pe rând"
+ },
+ "slcalf": {
+  "benefit": "Gambele te poartă la fiecare pas, iar câte un picior pe rând nu are nevoie de greutate.",
+  "steps": [
+   "Stai într-un picior, cu vârfurile degetelor pe perete.",
+   "Ridică-te cât poți de sus, menține o clipă și coboară încet."
+  ],
+  "easier": "Cu ambele picioare",
+  "harder": "Ține o ganteră"
+ },
+ "dbfwdlunge": {
+  "benefit": "Fandarea în față cu greutate în mâini, pentru mai multă forță în fiecare picior.",
+  "steps": [
+   "Stai cu câte o ganteră în fiecare mână, cu brațele întinse în jos.",
+   "Fă un pas în față și coboară până când genunchiul din spate ajunge puțin deasupra podelei.",
+   "Împinge în piciorul din față ca să revii în picioare, apoi schimbă piciorul."
+  ],
+  "easier": "Forward lunge, fără greutăți",
+  "harder": "Gantere mai grele sau 3 secunde la coborâre"
+ },
+ "dbsquatbender": {
+  "benefit": "O genuflexiune și o aplecare din șolduri cu greutate, așa că un set lucrează și fața, și spatele picioarelor.",
+  "steps": [
+   "Ține ganterele pe lângă coapse. Fă o genuflexiune, apoi ridică-te.",
+   "Împinge șoldurile în spate și lasă ganterele să alunece în fața picioarelor, cu spatele drept, apoi ridică-te din nou."
+  ],
+  "easier": "Squat bender, fără greutăți",
+  "harder": "Gantere mai grele sau 3 secunde la coborâre"
+ },
+ "dbsidelunge": {
+  "benefit": "Forță în lateral, pe care genuflexiunile și fandările în față nu o antrenează.",
+  "steps": [
+   "Stai drept, cu câte o ganteră în fiecare mână.",
+   "Fă un pas mare în lateral și lasă-te pe spate peste piciorul acela, cu ganterele de o parte și de alta a lui. Celălalt picior rămâne întins.",
+   "Împinge în piciorul acela ca să revii în picioare, apoi fă partea cealaltă."
+  ],
+  "easier": "Side lunge, fără greutăți",
+  "harder": "Gantere mai grele sau o pauză jos"
+ },
+ "curtsy": {
+  "benefit": "Lucrează partea laterală a șoldului, care îți ține genunchii și bazinul stabile când mergi.",
+  "steps": [
+   "Stai cu picioarele la lățimea șoldurilor.",
+   "Du un picior în spate și în diagonală, prin spatele celuilalt, și coboară până când genunchiul din spate ajunge puțin deasupra podelei.",
+   "Împinge în călcâiul din față ca să revii în picioare, apoi schimbă piciorul."
+  ],
+  "easier": "Pas mai mic, cu o mână pe perete",
+  "harder": "Gantere în mâini"
+ },
+ "jumpjack": {
+  "benefit": "Încălzirea clasică. Crește repede pulsul și nu cere spațiu.",
+  "steps": [
+   "Sari cu picioarele depărtate în timp ce brațele urcă prin lateral, deasupra capului.",
+   "Sari cu picioarele la loc în timp ce brațele coboară. Aterizează ușor, pe pernițele tălpilor."
+  ],
+  "easier": "Pășește pe rând în lateral",
+  "harder": "Mai repede sau câte 60 de secunde"
+ },
+ "highjumper": {
+  "benefit": "Exercițiu din încălzirea armatei americane pentru sărituri și aterizări ușoare, cu ajutorul brațelor.",
+  "steps": [
+   "Îndoaie genunchii și șoldurile, cu brațele întinse în spate.",
+   "Du brațele în față și sari puțin, apoi aterizează în poziția de pornire.",
+   "Du brațele deasupra capului și sari sus, apoi aterizează din nou ușor."
+  ],
+  "easier": "Ridică-te pe vârfuri în loc să sari",
+  "harder": "Sari mai sus de fiecare dată"
+ },
+ "fullburpee": {
+  "benefit": "O genuflexiune, o flotare și o săritură la un loc, deci antrenează deodată forța și respirația.",
+  "steps": [
+   "Lasă-te în genuflexiune și pune mâinile pe podea.",
+   "Sari cu picioarele în spate, coboară pieptul și împinge înapoi în sus.",
+   "Sari cu picioarele la mâini, apoi sari în sus cu brațele deasupra capului."
+  ],
+  "easier": "Pășește în spate, fără flotare și fără săritură",
+  "harder": "Mai multe în 60 de secunde"
+ },
+ "plankjack": {
+  "benefit": "Ține trunchiul nemișcat în timp ce picioarele se mișcă repede.",
+  "steps": [
+   "Stai în poziția de sus a flotării, cu corpul în linie dreaptă.",
+   "Sari cu picioarele depărtate, apoi din nou apropiate. Ține șoldurile la același nivel."
+  ],
+  "easier": "Pășește cu câte un picior pe rând",
+  "harder": "Câte 40 de secunde"
+ },
+ "archer": {
+  "benefit": "Mută cea mai mare parte din greutate pe un braț, un pas spre flotarea într-o mână.",
+  "steps": [
+   "Stai în poziție de flotare, cu mâinile foarte depărtate.",
+   "Coboară pieptul spre o mână, în timp ce brațul celălalt rămâne întins.",
+   "Împinge înapoi la mijloc, apoi fă partea cealaltă."
+  ],
+  "easier": "Fă-l din genunchi",
+  "harder": "Mai lent, 3 secunde la coborâre"
+ },
+ "skater": {
+  "benefit": "Putere în lateral, pe care alergarea și genuflexiunile o lasă deoparte.",
+  "steps": [
+   "Stai într-un picior, cu genunchiul îndoit și celălalt picior în spate.",
+   "Împinge-te în lateral și aterizează ușor pe celălalt picior, cu brațele balansate în fața corpului.",
+   "Stabilizează-te o clipă, apoi sari înapoi."
+  ],
+  "easier": "Pășește dintr-o parte în alta, fără săritură",
+  "harder": "Sari mai departe sau atinge podeaua"
+ },
+ "platetwist": {
+  "benefit": "Se numește și Russian twist. Antrenează mușchii care răsucesc trunchiul.",
+  "steps": [
+   "Așază-te cu genunchii îndoiți, lasă-te puțin pe spate și ține un disc în fața pieptului.",
+   "Răsucește tot trunchiul și du discul lângă un șold, apoi lângă celălalt. Ține pieptul sus."
+  ],
+  "easier": "Fără disc, cu mâinile împreunate",
+  "harder": "Cu tălpile ridicate de pe podea"
+ },
+ "revfly": {
+  "benefit": "Lucru ușor pentru mușchii care îți țin umerii trași în spate.",
+  "steps": [
+   "Apleacă-te din șolduri cu spatele drept, cu ganterele atârnând sub piept.",
+   "Ridică brațele în lateral, cu coatele puțin îndoite, apoi coboară încet."
+  ],
+  "easier": "Sprijină pieptul pe banca înclinată",
+  "harder": "Menține 2 secunde sus"
+ },
+ "dbfly": {
+  "benefit": "Antrenează pieptul fără să obosească tricepsul, așa că merge bine după împins.",
+  "steps": [
+   "Întinde-te pe bancă, cu ganterele deasupra pieptului și palmele față în față.",
+   "Deschide larg brațele, cu coatele puțin îndoite, până simți o întindere, apoi închide-le pe același arc."
+  ],
+  "easier": "Fă-l pe podea, cu o coborâre mai scurtă",
+  "harder": "3 secunde la coborâre"
  },
  "elbowknee": {
   "benefit": "Un crunch fără să te întinzi pe jos. Te încălzește și îți antrenează echilibrul într-un picior.",
@@ -1651,5 +1912,75 @@
   ],
   "easier": "Landmine reverse lunge",
   "harder": "Fără pauză între repetări"
+ },
+ "neckext": {
+  "benefit": "Întărește mușchii care îți țin capul sus, util dacă stai mult la ecran.",
+  "steps": [
+   "Așază-te pe marginea băncii, apleacă-te în față cu spatele drept și sprijină mâinile pe coapse. Discul atârnă liber între genunchi.",
+   "Lasă bărbia să coboare încet spre piept.",
+   "Ridică capul până privești înainte și puțin în jos, fă o pauză, apoi coboară încet. Se mișcă doar capul."
+  ],
+  "easier": "Cureaua fără disc",
+  "harder": "Ține 3 secunde sus"
+ },
+ "neckextstand": {
+  "benefit": "Aceeași mișcare, fără bancă. Trunchiul învață să stea nemișcat în timp ce se mișcă doar capul.",
+  "steps": [
+   "Stai cu picioarele depărtate, îndoaie puțin genunchii, împinge șoldurile în spate și sprijină mâinile pe coapse.",
+   "Ține spatele drept. Coboară încet bărbia, apoi ridică capul până vezi podeaua din fața ta.",
+   "Fără balans. Ia un disc mai mic dacă trebuie să smucești."
+  ],
+  "easier": "Seated neck extension with head strap",
+  "harder": "Coborâre lentă, în 3 secunde"
+ },
+ "neckflex": {
+  "benefit": "Lucrează partea din față a gâtului, pe care aproape niciun alt exercițiu nu o antrenează.",
+  "steps": [
+   "Întinde-te pe spate, cu umerii pe bancă și capul puțin dincolo de margine. Curelele trec pe lângă urechi, iar discul atârnă în spatele capului.",
+   "Trage bărbia, apoi ridică capul spre piept. Umerii rămân pe bancă.",
+   "Coboară încet până când capul e în linie cu corpul. Nu-l lăsa să cadă mai jos."
+  ],
+  "easier": "Fără disc, doar cu greutatea capului",
+  "harder": "Ține 3 secunde sus"
+ },
+ "neckside": {
+  "benefit": "Antrenează partea laterală a gâtului, ca gâtul să fie puternic în toate direcțiile.",
+  "steps": [
+   "Întinde-te pe o parte, cu umărul la marginea băncii și capul dincolo de ea. Rotește banda astfel încât curelele să atârne în fața feței și în spatele capului.",
+   "Ridică capul în lateral, spre umărul de sus. Nu întoarce fața.",
+   "Coboară încet până puțin sub linia corpului. Lucrează ambele părți."
+  ],
+  "easier": "Fără disc, doar cu greutatea capului",
+  "harder": "Ține 3 secunde sus"
+ },
+ "wristroll": {
+  "benefit": "Dezvoltă antebrațele și o priză care ține, pentru îndreptări, ramat și cărat greutăți.",
+  "steps": [
+   "Ține rola în fața pieptului, cu brațele întinse și palmele în jos, iar discul atârnat de sfoară.",
+   "Înfășoară sfoara îndoind în sus o încheietură, apoi pe cealaltă, cu rotiri lungi.",
+   "Când discul a ajuns sus, coboară-l la fel, încet. Nu-l lăsa să cadă."
+  ],
+  "easier": "Wrist roller, arms low",
+  "harder": "Un disc mai greu, cel mult 18 kg pe rola asta"
+ },
+ "wristrollup": {
+  "benefit": "Antrenează mușchii care îți închid palma și îți îndoaie încheietura.",
+  "steps": [
+   "Ține coatele îndoite, pe lângă corp, și rola cu palmele în sus.",
+   "Îndoaie în sus o încheietură, apoi pe cealaltă, ca să înfășori sfoara pe rolă.",
+   "Coboară discul cu aceleași rotiri, încet."
+  ],
+  "easier": "Un disc mai ușor",
+  "harder": "Două ture fără să lași discul jos"
+ },
+ "wristrolllow": {
+  "benefit": "Cel mai ușor mod de a începe: umerii nu trebuie să țină greutatea sus.",
+  "steps": [
+   "Stai drept și ține rola în fața șoldurilor, cu palmele în jos și brațele aproape întinse.",
+   "Ridică discul cu rotiri lungi, câte o încheietură pe rând.",
+   "Coboară-l încet, la fel. Ține picioarele depărtate, ferite de disc."
+  ],
+  "easier": "Rola cu cel mai mic disc",
+  "harder": "Wrist roller, arms straight"
  }
 }

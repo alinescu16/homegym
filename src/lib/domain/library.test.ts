@@ -51,8 +51,8 @@ describe('the real files', () => {
 	test('link the easier and harder exercises', () => {
 		const find = (id: string) => exercises.find((e) => e.id === id);
 		expect(find('squat')).toMatchObject({ easierId: 'goblet', harderId: null });
-		expect(exercises.filter((e) => e.easierId)).toHaveLength(60);
-		expect(exercises.filter((e) => e.harderId)).toHaveLength(35);
+		expect(exercises.filter((e) => e.easierId)).toHaveLength(62);
+		expect(exercises.filter((e) => e.harderId)).toHaveLength(36);
 	});
 });
 

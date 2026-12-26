@@ -2,7 +2,7 @@
 
 A web app for training at home, in Romanian. It runs on a computer of your own; you open it from your phone or tablet, and your log stays with you.
 
-- 180 exercises with instructions, filtered by the equipment you have
+- 215 exercises with instructions, filtered by the equipment you have
 - a session for today: ordered by dragging, run one exercise after another
 - sets, weights that your plates can really make, times and rests, also while the computer can't be reached
 - progress, records, and the muscles you worked, on a 3D body
