@@ -99,10 +99,21 @@
 	const advice = $derived.by(() => {
 		const { advice } = data;
 		if (!advice || hiddenId === undefined || advice.id === hiddenId) return null;
+		const { kind, items, status } = advice;
+		const isReview = kind === 'review';
+		// Old: the plan it is about was emptied, or nothing taken from it is there any more. Undone,
+		// both are back. Also as stored: an answer is known a moment before its exercise is here.
+		const planned = new Set(
+			[...plan.items, ...(data.plan?.items ?? [])].map((one) => one.exerciseId)
+		);
+		const taken = items.filter(({ status }) => status === 'accepted');
+		const isOld = isReview
+			? planned.size === 0
+			: taken.length > 0 && !taken.some(({ exerciseId }) => planned.has(exerciseId));
+		if (isOld && status !== 'pending') return null;
 		// A session is over once each exercise has its answer: the plan shows it.
-		const { kind, items } = advice;
 		const isOver = items.length > 0 && items.every(({ status }) => status !== 'open');
-		return kind === 'session' && isOver ? null : advice;
+		return !isReview && isOver ? null : advice;
 	});
 	const isSession = $derived(advice?.kind === 'session');
 	/** A whole session waits for its answer; then nothing else on the page is amber. */

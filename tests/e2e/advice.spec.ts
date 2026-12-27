@@ -310,6 +310,42 @@ test.describe('Sugestii', () => {
 		await expect(proposed(page)).toContainText(/plank/i);
 	});
 
+	test('what was left undecided goes with the session, and comes back with it', async ({
+		page,
+		server,
+		fake
+	}) => {
+		says(fake, [add('lmdeadlift'), add('fullpushup'), add('plank')]);
+		await propose(page);
+		await button(page, 'Acceptă Push-up').tap();
+		await expect(proposed(page)).toHaveCount(2);
+		await button(page, 'Mai multe').tap();
+		await page.getByRole('menuitem', { name: 'Șterge sesiunea' }).tap();
+		await expect(proposed(page)).toHaveCount(0);
+		await expect(button(page, 'Sugestii AI')).toBeVisible();
+		await button(page, 'Anulează').tap();
+		await expect(proposed(page)).toHaveCount(2);
+		await storedPlan(page, 1);
+		await button(page, 'Mai multe').tap();
+		await page.getByRole('menuitem', { name: 'Șterge sesiunea' }).tap();
+		await storedPlan(page, 0);
+		await expect(button(page, 'Sugestii AI')).toBeVisible();
+		await expect(proposed(page)).toHaveCount(0);
+		// Nor does another plan bring it back.
+		const db = new DatabaseSync(join(server.dataDir, 'homegym.db'), { readOnly: true });
+		const { id } = db.prepare('SELECT id FROM plans WHERE day = ?').get(today()) as { id: string };
+		db.close();
+		await send(server.url, 'PUT', `/api/plans/${id}`, planOf(today(), [planItem('dip')]));
+		await expect(button(page, 'Începe sesiunea')).toBeVisible();
+		await expect(proposed(page)).toHaveCount(0);
+	});
+
+	test('the old address leads to the session of today', async ({ page }) => {
+		await open(page, '/completeaza');
+		await expect(page).toHaveURL('/plan');
+		await expect(button(page, 'Sugestii AI')).toBeVisible();
+	});
+
 	test('a proposal over a limit says so', async ({ page, server, fake }) => {
 		await seedEntry(server.url, {
 			exerciseId: 'fullpushup',
