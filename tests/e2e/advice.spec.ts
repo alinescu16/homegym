@@ -17,6 +17,7 @@ import {
 	planOf,
 	readPlanIds,
 	pressMain,
+	push,
 	seedEntry,
 	send
 } from './helpers';
@@ -338,6 +339,60 @@ test.describe('Sugestii', () => {
 		await send(server.url, 'PUT', `/api/plans/${id}`, planOf(today(), [planItem('dip')]));
 		await expect(button(page, 'Începe sesiunea')).toBeVisible();
 		await expect(proposed(page)).toHaveCount(0);
+	});
+
+	test('a push to the right hides one everywhere, and "Anulează" brings it back', async ({
+		page,
+		server,
+		fake
+	}) => {
+		const isHidden = () => {
+			const db = new DatabaseSync(join(server.dataDir, 'homegym.db'), { readOnly: true });
+			const row = db
+				.prepare(`SELECT hidden FROM exercise_prefs WHERE exercise_id = 'fullpushup'`)
+				.get();
+			db.close();
+			return row?.hidden ?? null;
+		};
+		says(fake, [add('lmdeadlift'), add('fullpushup'), add('plank')]);
+		await propose(page);
+		const row = proposed(page).filter({ hasText: 'Push-up' });
+		await push(page, row, 0.2);
+		await expect(proposed(page)).toHaveCount(3);
+		expect(isHidden()).toBeNull();
+		await push(page, row, -0.6);
+		await expect(proposed(page)).toHaveCount(3);
+		await push(page, row, 0.6);
+		await expect(proposed(page)).toHaveCount(2);
+		await expect.poll(isHidden).toBe(1);
+		await expectAccessible(page);
+		await button(page, 'Anulează').tap();
+		await expect(proposed(page)).toHaveCount(3);
+		await expect.poll(isHidden).toBe(0);
+
+		await push(page, row, 0.6);
+		await expect(proposed(page)).toHaveCount(2);
+		await expect.poll(isHidden).toBe(1);
+		await page.reload({ waitUntil: 'networkidle' });
+		await expect(proposed(page)).toHaveCount(2);
+		await page.waitForTimeout(800);
+		await button(page, 'Acceptă tot și începe').tap();
+		await expect(page.getByText('Exercițiul 1 din 2')).toBeVisible();
+		expect(readPlanIds(server)).toEqual(['lmdeadlift', 'plank']);
+		await open(page, '/exercitii?ascunse=1&q=push-up');
+		await expect(page.locator('a[href="/exercitii/fullpushup"]')).toBeVisible();
+	});
+
+	test('with the last one hidden, another proposal can be asked for', async ({ page, fake }) => {
+		says(fake, [add('fullpushup')]);
+		await propose(page);
+		await push(page, proposed(page).nth(0), 0.6);
+		await expect(proposed(page)).toHaveCount(0);
+		says(fake, [add('plank')]);
+		await button(page, 'Sugestii AI').tap();
+		await expect(proposed(page)).toHaveCount(1);
+		const { hiddenByUser } = JSON.parse(fake.calls()[1].stdin) as { hiddenByUser: string[] };
+		expect(hiddenByUser).toEqual(['Push-up']);
 	});
 
 	test('the old address leads to the session of today', async ({ page }) => {

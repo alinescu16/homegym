@@ -761,6 +761,7 @@
 			oncancel={() => {}}
 			onaccept={() => {}}
 			ondismiss={() => {}}
+			onhideexercise={() => {}}
 		/>
 	{/each}
 {/snippet}

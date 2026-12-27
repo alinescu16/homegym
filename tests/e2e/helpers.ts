@@ -357,3 +357,11 @@ export async function showMonth(page: Page): Promise<void> {
 	await expect(page.getByRole('grid')).toBeVisible();
 	await expectStill(page);
 }
+
+/** Pushes a card or a row aside, by this part of its width. */
+export async function push(page: Page, card: Locator, part: number): Promise<void> {
+	await card.scrollIntoViewIfNeeded();
+	const { x, y, width, height } = await box(card);
+	const from = { x: x + width * (part > 0 ? 0.3 : 0.7), y: y + height / 2 };
+	await swipe(page, from, 0, { dx: width * part });
+}

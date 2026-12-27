@@ -9,6 +9,7 @@
 		dismissItem,
 		oneAtATime
 	} from '#lib/client/advice.js';
+	import { Editable } from '#lib/client/editable.svelte.js';
 	import { GrowthWarning } from '#lib/client/growth.svelte.js';
 	import { log } from '#lib/client/log.svelte.js';
 	import { Reorder } from '#lib/client/reorder.svelte.js';
@@ -28,8 +29,8 @@
 	import { Button } from '#lib/components/ui/button/index.js';
 	import Menu from '#lib/components/ui/Menu.svelte';
 	import SegmentedControl from '#lib/components/ui/SegmentedControl.svelte';
-	import { showToast } from '#lib/components/ui/toasts.js';
-	import { adviceWarnings } from '#lib/domain/advice.js';
+	import { showToast, showUndo } from '#lib/components/ui/toasts.js';
+	import { adviceWarnings, withoutHidden } from '#lib/domain/advice.js';
 	import { weekOf } from '#lib/domain/day.js';
 	import {
 		copyItems,
@@ -92,6 +93,12 @@
 		moved = `${session.items[index].exercise.name} e acum ${placeText(index + 1)} din ${session.items.length}.`;
 	});
 
+	/** Changes at once, for what is hidden from a proposal. */
+	const exercises = new Editable(() => data.library);
+	const hidden = $derived(
+		new Set(exercises.current.flatMap(({ id, hidden }) => (hidden ? id : [])))
+	);
+
 	let card = $state<{ show: () => void }>();
 	/** Undefined on the laptop, which doesn't know what this device put away. */
 	let hiddenId = $state<string | null>();
@@ -99,7 +106,8 @@
 	const advice = $derived.by(() => {
 		const { advice } = data;
 		if (!advice || hiddenId === undefined || advice.id === hiddenId) return null;
-		const { kind, items, status } = advice;
+		const { kind, status } = advice;
+		const items = withoutHidden(advice.items, (id) => hidden.has(id));
 		const isReview = kind === 'review';
 		// Old: the plan it is about was emptied, or nothing taken from it is there any more. Undone,
 		// both are back. Also as stored: an answer is known a moment before its exercise is here.
@@ -112,8 +120,8 @@
 			: taken.length > 0 && !taken.some(({ exerciseId }) => planned.has(exerciseId));
 		if (isOld && status !== 'pending') return null;
 		// A session is over once each exercise has its answer: the plan shows it.
-		const isOver = items.length > 0 && items.every(({ status }) => status !== 'open');
-		return !isReview && isOver ? null : advice;
+		const isOver = advice.items.length > 0 && items.every(({ status }) => status !== 'open');
+		return !isReview && isOver ? null : { ...advice, items };
 	});
 	const isSession = $derived(advice?.kind === 'session');
 	/** A whole session waits for its answer; then nothing else on the page is amber. */
@@ -156,6 +164,20 @@
 
 	const accept = (itemId: string) =>
 		once(() => editor.accept(async () => (await acceptItem(itemId))?.plan ?? null));
+
+	function setHidden(id: string, hidden: boolean) {
+		const next = exercises.current.map((one) => (one.id === id ? { ...one, hidden } : one));
+		void exercises.change(next, 'PATCH', `/api/exercises/${id}/prefs`, { hidden });
+	}
+
+	function hideExercise(id: string) {
+		setHidden(id, true);
+		showUndo({
+			message: 'Exercițiul e ascuns.',
+			onundo: () => setHidden(id, false),
+			onexpire: () => {}
+		});
+	}
 
 	const acceptAll = () =>
 		once(async () => {
@@ -241,6 +263,7 @@
 			oncancel={() => void cancel()}
 			onaccept={(id: string) => void accept(id)}
 			ondismiss={(id: string) => void dismissItem(id)}
+			onhideexercise={hideExercise}
 			onhide={hideAdvice}
 		/>
 		{#if isSession && advice.status !== 'pending' && items.length < MAX_ITEMS}

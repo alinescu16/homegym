@@ -2,7 +2,7 @@ import { copyFileSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import type { Locator, Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
 import {
 	box,
@@ -10,7 +10,8 @@ import {
 	expectNoSidewaysScroll,
 	expectStill,
 	patch,
-	swipe
+	swipe,
+	push
 } from './helpers';
 
 const LIST = '/exercitii';
@@ -25,13 +26,6 @@ const search = (page: Page) => page.getByRole('searchbox', { name: 'Caută exerc
 const row = (page: Page, name: string) => main(page).getByRole('link', { name });
 const rows = (page: Page) => main(page).locator('li a[href^="/exercitii/"]');
 const filterButton = (page: Page) => page.getByRole('button', { name: /^Filtre/ });
-/** Pushes a card across by a part of its width. */
-async function push(page: Page, card: Locator, part: number): Promise<void> {
-	await card.scrollIntoViewIfNeeded();
-	const { x, y, width, height } = await box(card);
-	const from = { x: x + width * (part > 0 ? 0.3 : 0.7), y: y + height / 2 };
-	await swipe(page, from, 0, { dx: width * part });
-}
 const drawer = (page: Page) => page.getByRole('dialog', { name: 'Filtre' });
 
 async function choose(page: Page, label: string, option: string): Promise<void> {

@@ -1,11 +1,13 @@
 <script lang="ts">
 	import Check from '@lucide/svelte/icons/check';
+	import EyeOff from '@lucide/svelte/icons/eye-off';
 	import LoaderCircle from '@lucide/svelte/icons/loader-circle';
 	import X from '@lucide/svelte/icons/x';
+	import { pushCards } from '#lib/client/card-swipe.js';
 	import ActionButton from '#lib/components/app/ActionButton.svelte';
 	import WarningList from '#lib/components/app/WarningList.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
-	import type { Advice, AdviceItem } from '#lib/domain/advice.js';
+	import { incomingId, type Advice, type AdviceItem } from '#lib/domain/advice.js';
 	import type { ExerciseSummary } from '#lib/domain/exercise.js';
 	import { planItemText } from '#lib/domain/log-text.js';
 	import type { Load } from '#lib/domain/plates.js';
@@ -20,12 +22,23 @@
 		oncancel: () => void;
 		onaccept: (itemId: string) => void;
 		ondismiss: (itemId: string) => void;
+		/** The exercise itself is not wanted, here or anywhere else. */
+		onhideexercise: (exerciseId: string) => void;
 		/** With it the card can be put away. */
 		onhide?: () => void;
 	};
 
-	let { advice, exercises, warnings, barCounted, oncancel, onaccept, ondismiss, onhide }: Props =
-		$props();
+	let {
+		advice,
+		exercises,
+		warnings,
+		barCounted,
+		oncancel,
+		onaccept,
+		ondismiss,
+		onhideexercise,
+		onhide
+	}: Props = $props();
 
 	const library = $derived(new Map(exercises.map((exercise) => [exercise.id, exercise])));
 	const isReview = $derived(advice.kind === 'review');
@@ -33,9 +46,8 @@
 
 	/** The exercise that comes in, with its sets, reps and weight. */
 	function doseOf(item: AdviceItem) {
-		const { action, exerciseId, withExerciseId, sets, targetLow, targetHigh, weightG } = item;
-		if (action !== 'add' && action !== 'swap') return null;
-		const exercise = library.get(action === 'add' ? exerciseId : (withExerciseId ?? ''));
+		const { sets, targetLow, targetHigh, weightG } = item;
+		const exercise = library.get(incomingId(item) ?? '');
 		if (!exercise || sets === null || targetLow === null || targetHigh === null) return null;
 		return { id: item.id, exerciseId: exercise.id, exercise, sets, targetLow, targetHigh, weightG };
 	}
@@ -56,6 +68,15 @@
 	const minutes = $derived(planMinutes(rows.flatMap(({ dose }) => dose ?? [])));
 
 	let card: HTMLElement;
+
+	let pushed = $state.raw<{ id: string; isReady: boolean } | null>(null);
+
+	/** As in the list of exercises: to the right, out of it. */
+	const push = (list: HTMLElement) =>
+		pushCards(list, {
+			onswipe: (swiped) => (pushed = swiped),
+			onpushed: (id) => choose(onhideexercise, id)
+		});
 
 	function reveal(): void {
 		const isCalm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -85,9 +106,9 @@
 		card.focus({ preventScroll: true });
 	}
 
-	function choose(choice: (itemId: string) => void, itemId: string): void {
+	function choose(choice: (id: string) => void, id: string): void {
 		focus();
-		choice(itemId);
+		choice(id);
 	}
 </script>
 
@@ -144,42 +165,62 @@
 				{#if !isReview}
 					<p class="-mt-2 text-sm text-muted-foreground">Durează cam {minutes} min</p>
 				{/if}
-				<ul aria-label={isReview ? 'Schimbări propuse' : 'Exerciții propuse'} class="divide-y">
+				<ul
+					{@attach push}
+					aria-label={isReview ? 'Schimbări propuse' : 'Exerciții propuse'}
+					class="-mx-4 divide-y"
+				>
 					{#each rows as row (row.id)}
-						<li class="flex flex-col gap-1 py-3 first:pt-0 last:pb-0">
-							<div class="flex items-center gap-2">
-								<div class="flex min-w-0 flex-1 flex-col">
-									<span class="font-medium wrap-break-word">{@render title(row)}</span>
-									{#if row.text}<span class="text-muted-foreground">{row.text}</span>{/if}
-									{#if row.action === 'add' && row.withName}
-										<span class="text-sm text-muted-foreground">
-											înainte de <span lang="en">{row.withName}</span>
-										</span>
-									{/if}
+						<li data-push={row.dose?.exerciseId} class="relative isolate overflow-hidden">
+							<div class="flex flex-col gap-1 bg-card px-4 py-3">
+								<div class="flex items-center gap-2">
+									<div class="flex min-w-0 flex-1 flex-col">
+										<span class="font-medium wrap-break-word">{@render title(row)}</span>
+										{#if row.text}<span class="text-muted-foreground">{row.text}</span>{/if}
+										{#if row.action === 'add' && row.withName}
+											<span class="text-sm text-muted-foreground">
+												înainte de <span lang="en">{row.withName}</span>
+											</span>
+										{/if}
+									</div>
+									<!-- Far enough from each other for a finger. -->
+									<div class="-mr-3 flex shrink-0 gap-4">
+										<Button
+											variant="secondary"
+											size="icon"
+											class="size-12 border-input"
+											onclick={() => choose(onaccept, row.id)}
+										>
+											<Check class="size-6" aria-hidden="true" />
+											{@render about('Acceptă', row)}
+										</Button>
+										<Button
+											variant="ghost"
+											size="icon"
+											class="size-12 text-muted-foreground"
+											onclick={() => choose(ondismiss, row.id)}
+										>
+											<X aria-hidden="true" />
+											{@render about('Nu', row)}
+										</Button>
+									</div>
 								</div>
-								<!-- Far enough from each other for a finger. -->
-								<div class="-mr-3 flex shrink-0 gap-4">
-									<Button
-										variant="secondary"
-										size="icon"
-										class="size-12 border-input"
-										onclick={() => choose(onaccept, row.id)}
-									>
-										<Check class="size-6" aria-hidden="true" />
-										{@render about('Acceptă', row)}
-									</Button>
-									<Button
-										variant="ghost"
-										size="icon"
-										class="size-12 text-muted-foreground"
-										onclick={() => choose(ondismiss, row.id)}
-									>
-										<X aria-hidden="true" />
-										{@render about('Nu', row)}
-									</Button>
-								</div>
+								<p class="text-sm text-pretty text-muted-foreground">{row.reason}</p>
 							</div>
-							<p class="text-sm text-pretty text-muted-foreground">{row.reason}</p>
+							{#if pushed && pushed.id === row.dose?.exerciseId}
+								<div
+									aria-hidden="true"
+									class="absolute inset-0 -z-1 flex items-center bg-secondary px-4"
+								>
+									<EyeOff
+										data-ready={pushed.isReady || undefined}
+										class={[
+											'size-6 transition-transform duration-150',
+											pushed.isReady && 'scale-140'
+										]}
+									/>
+								</div>
+							{/if}
 						</li>
 					{/each}
 				</ul>
