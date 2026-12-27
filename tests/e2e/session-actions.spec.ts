@@ -204,6 +204,8 @@ test.describe('the whole session', () => {
 		await expect(page).toHaveURL('/plan');
 		await expect(button(page, /^Planifică sesiunea/)).toBeVisible();
 		await button(page, 'Anulează').tap();
+		// The message still fades out, but its button is gone at once.
+		await expect(button(page, 'Anulează')).toHaveCount(0, { timeout: 100 });
 		await expect(planRows(page)).toHaveCount(3);
 		await expect.poll(() => stored(server)).toEqual(['fullpushup', 'curl', 'plank']);
 

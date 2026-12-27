@@ -58,6 +58,18 @@
 			inset-block: 0 auto;
 		}
 
+		/* Above a sheet from the bottom, whose controls it would cover. */
+		:root:has([data-slot='drawer-content'][data-side='bottom']) & {
+			[data-slot='toast-region'] {
+				inset: calc(env(safe-area-inset-top) + 8px) 0 auto;
+				--away: -1;
+			}
+
+			[data-slot='toast'] {
+				inset-block: 0 auto;
+			}
+		}
+
 		[data-slot='toast-region'][data-expanded] {
 			height: calc(var(--toast-stack-height) + (var(--toast-count) - 1) * 8px);
 		}
@@ -106,6 +118,12 @@
 
 		[data-slot='toast']:is([data-starting-style], [data-ending-style]) {
 			opacity: 0;
+		}
+
+		/* One that fades out takes nothing back any more: only the button of a newer one is there. */
+		[data-slot='toast'][data-ending-style] button {
+			visibility: hidden;
+			transition: none;
 		}
 	}
 </style>

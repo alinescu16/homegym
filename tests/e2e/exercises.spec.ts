@@ -4,7 +4,14 @@ import { join, resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from './fixtures';
-import { box, expectAccessible, expectNoSidewaysScroll, patch, swipe } from './helpers';
+import {
+	box,
+	expectAccessible,
+	expectNoSidewaysScroll,
+	expectStill,
+	patch,
+	swipe
+} from './helpers';
 
 const LIST = '/exercitii';
 
@@ -309,6 +316,25 @@ test.describe('list', () => {
 		await expect(rows(page)).toHaveCount(22);
 		await page.getByRole('button', { name: /^Filtre/ }).tap();
 		await expect(page.getByRole('switch', { name: 'Ascunse (22)' })).toBeChecked();
+	});
+
+	test('the message with "Anulează" covers nothing of an open drawer', async ({ page }) => {
+		await open(page, `${LIST}?q=goblet`);
+		await push(page, row(page, 'Landmine goblet squat'), 0.6);
+		const undo = page.getByRole('button', { name: 'Anulează' });
+		await expect(undo).toBeVisible();
+		await page.getByRole('button', { name: /^Filtre/ }).tap();
+		await expectStill(page);
+		const message = await box(page.locator('[data-slot="toast"]'));
+		const sheet = await box(drawer(page));
+		expect(message.y).toBeGreaterThanOrEqual(0);
+		expect(message.y + message.height <= sheet.y || message.x + message.width <= sheet.x).toBe(
+			true
+		);
+		await drawer(page)
+			.getByRole('switch', { name: /^Ascunse/ })
+			.tap({ timeout: 2000 });
+		await expect(page).toHaveURL(/ascunse=1/);
 	});
 
 	test('no hidden ones are said to be none, and to the left the screen changes', async ({
