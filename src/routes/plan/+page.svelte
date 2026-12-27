@@ -9,7 +9,6 @@
 		dismissItem,
 		oneAtATime
 	} from '#lib/client/advice.js';
-	import { Editable } from '#lib/client/editable.svelte.js';
 	import { GrowthWarning } from '#lib/client/growth.svelte.js';
 	import { log } from '#lib/client/log.svelte.js';
 	import { Reorder } from '#lib/client/reorder.svelte.js';
@@ -29,8 +28,8 @@
 	import { Button } from '#lib/components/ui/button/index.js';
 	import Menu from '#lib/components/ui/Menu.svelte';
 	import SegmentedControl from '#lib/components/ui/SegmentedControl.svelte';
-	import { showToast, showUndo } from '#lib/components/ui/toasts.js';
-	import { adviceWarnings, withoutHidden } from '#lib/domain/advice.js';
+	import { showToast } from '#lib/components/ui/toasts.js';
+	import { adviceWarnings } from '#lib/domain/advice.js';
 	import { weekOf } from '#lib/domain/day.js';
 	import {
 		copyItems,
@@ -93,11 +92,8 @@
 		moved = `${session.items[index].exercise.name} e acum ${placeText(index + 1)} din ${session.items.length}.`;
 	});
 
-	/** Changes at once, for what is hidden from a proposal. */
-	const exercises = new Editable(() => data.library);
-	const hidden = $derived(
-		new Set(exercises.current.flatMap(({ id, hidden }) => (hidden ? id : [])))
-	);
+	/** Refused on this screen: gone at once, before the laptop has answered. */
+	let refused = $state.raw<string[]>([]);
 
 	let card = $state<{ show: () => void }>();
 	/** Undefined on the laptop, which doesn't know what this device put away. */
@@ -107,7 +103,9 @@
 		const { advice } = data;
 		if (!advice || hiddenId === undefined || advice.id === hiddenId) return null;
 		const { kind, status } = advice;
-		const items = withoutHidden(advice.items, (id) => hidden.has(id));
+		const items = advice.items.filter(
+			({ id, status }) => status !== 'open' || !refused.includes(id)
+		);
 		const isReview = kind === 'review';
 		// Old: the plan it is about was emptied, or nothing taken from it is there any more. Undone,
 		// both are back. Also as stored: an answer is known a moment before its exercise is here.
@@ -165,18 +163,9 @@
 	const accept = (itemId: string) =>
 		once(() => editor.accept(async () => (await acceptItem(itemId))?.plan ?? null));
 
-	function setHidden(id: string, hidden: boolean) {
-		const next = exercises.current.map((one) => (one.id === id ? { ...one, hidden } : one));
-		void exercises.change(next, 'PATCH', `/api/exercises/${id}/prefs`, { hidden });
-	}
-
-	function hideExercise(id: string) {
-		setHidden(id, true);
-		showUndo({
-			message: 'Exercițiul e ascuns.',
-			onundo: () => setHidden(id, false),
-			onexpire: () => {}
-		});
+	async function refuse(itemId: string) {
+		refused = [...refused, itemId];
+		if (!(await dismissItem(itemId))) refused = refused.filter((id) => id !== itemId);
 	}
 
 	const acceptAll = () =>
@@ -262,8 +251,7 @@
 			barCounted={data.barCounted}
 			oncancel={() => void cancel()}
 			onaccept={(id: string) => void accept(id)}
-			ondismiss={(id: string) => void dismissItem(id)}
-			onhideexercise={hideExercise}
+			ondismiss={(id: string) => void refuse(id)}
 			onhide={hideAdvice}
 		/>
 		{#if isSession && advice.status !== 'pending' && items.length < MAX_ITEMS}

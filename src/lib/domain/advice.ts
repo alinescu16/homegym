@@ -54,17 +54,6 @@ export type Advice = {
 	items: AdviceItem[];
 };
 
-/** The exercise that a change brings into the plan. */
-export const incomingId = ({ action, exerciseId, withExerciseId }: AdviceDraft): string | null =>
-	action === 'add' ? exerciseId : action === 'swap' ? withExerciseId : null;
-
-/** Without what is still proposed of the exercises hidden since: shown again, they are back. */
-export const withoutHidden = (
-	items: AdviceItem[],
-	isHidden: (id: string) => boolean
-): AdviceItem[] =>
-	items.filter((item) => item.status !== 'open' || !isHidden(incomingId(item) ?? ''));
-
 /** An exercise that may be proposed. */
 export type Allowed = {
 	exercise: ExerciseSummary;
