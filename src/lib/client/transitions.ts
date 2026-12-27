@@ -12,7 +12,6 @@ export const DEPTHS: Partial<Record<RouteId, number>> = {
 	'/progres': 0,
 	'/setari': 0,
 	'/adauga': 1,
-	'/completeaza': 1,
 	'/exercitii/[id]': 1,
 	'/plan': 1,
 	'/setari/claude': 1,

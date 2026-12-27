@@ -324,7 +324,7 @@ test.describe('another day', () => {
 		);
 		await expectAccessible(page);
 		// What is only of today isn't here.
-		await expect(link(page, 'Sugestii pentru azi')).toHaveCount(0);
+		await expect(link(page, 'Planifică o sesiune')).toHaveCount(0);
 		await expect(region(page, 'Recente')).toHaveCount(0);
 		await showMonth(page);
 		if (before.slice(0, 7) !== yesterday.slice(0, 7)) await button(page, 'Luna trecută').tap();

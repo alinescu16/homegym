@@ -4,7 +4,6 @@ import type { RouteId } from '$app/types';
 export const PRELOADED_ROUTES: RouteId[] = [
 	'/',
 	'/adauga',
-	'/completeaza',
 	'/exercitii',
 	'/exercitii/[id]',
 	'/log/[entryId]',

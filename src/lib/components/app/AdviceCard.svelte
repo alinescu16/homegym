@@ -29,8 +29,6 @@
 
 	const library = $derived(new Map(exercises.map((exercise) => [exercise.id, exercise])));
 	const isReview = $derived(advice.kind === 'review');
-	/** The card stands above the plan it is about. */
-	const isOnPlan = $derived(advice.kind !== 'complete');
 	const byRules = $derived(advice.source !== 'claude');
 
 	/** The exercise that comes in, with its sets, reps and weight. */
@@ -47,9 +45,9 @@
 			const { action, exerciseId, withExerciseId, status } = item;
 			const name = library.get(exerciseId)?.name;
 			const withName = library.get(withExerciseId ?? '')?.name;
-			// The plan already shows what was accepted.
-			const isGone = status === 'dismissed' || (isOnPlan && status === 'accepted');
-			if (isGone || !name || ((action === 'swap' || action === 'move') && !withName)) return [];
+			// The plan itself shows what was accepted, and only while it is still there.
+			if (status !== 'open' || !name || ((action === 'swap' || action === 'move') && !withName))
+				return [];
 			const dose = doseOf(item);
 			const text = dose && planItemText(dose, dose.exercise, barCounted[dose.exercise.load]);
 			return [{ ...item, name, withName, dose, text }];
@@ -97,10 +95,7 @@
 	bind:this={card}
 	tabindex="-1"
 	aria-label={isReview ? 'Părerea despre plan' : 'Propunerea pentru azi'}
-	class={[
-		'flex flex-col gap-4 wrap-anywhere outline-none',
-		isOnPlan && 'rounded-lg border bg-card p-4'
-	]}
+	class="flex flex-col gap-4 rounded-lg border bg-card p-4 wrap-anywhere outline-none"
 >
 	<!-- Always there, so that its next text is read too. -->
 	<p role="status" class={advice.status === 'pending' ? 'flex items-center gap-3' : 'sr-only'}>
@@ -162,33 +157,27 @@
 										</span>
 									{/if}
 								</div>
-								{#if row.status === 'accepted'}
-									<span class="flex min-h-11 shrink-0 items-center gap-1 text-sm">
-										<Check class="size-4" aria-hidden="true" /> În plan
-									</span>
-								{:else}
-									<!-- Far enough from each other for a finger. -->
-									<div class="-mr-3 flex shrink-0 gap-4">
-										<Button
-											variant="secondary"
-											size="icon"
-											class="size-12 border-input"
-											onclick={() => choose(onaccept, row.id)}
-										>
-											<Check class="size-6" aria-hidden="true" />
-											{@render about('Acceptă', row)}
-										</Button>
-										<Button
-											variant="ghost"
-											size="icon"
-											class="size-12 text-muted-foreground"
-											onclick={() => choose(ondismiss, row.id)}
-										>
-											<X aria-hidden="true" />
-											{@render about('Nu', row)}
-										</Button>
-									</div>
-								{/if}
+								<!-- Far enough from each other for a finger. -->
+								<div class="-mr-3 flex shrink-0 gap-4">
+									<Button
+										variant="secondary"
+										size="icon"
+										class="size-12 border-input"
+										onclick={() => choose(onaccept, row.id)}
+									>
+										<Check class="size-6" aria-hidden="true" />
+										{@render about('Acceptă', row)}
+									</Button>
+									<Button
+										variant="ghost"
+										size="icon"
+										class="size-12 text-muted-foreground"
+										onclick={() => choose(ondismiss, row.id)}
+									>
+										<X aria-hidden="true" />
+										{@render about('Nu', row)}
+									</Button>
+								</div>
 							</div>
 							<p class="text-sm text-pretty text-muted-foreground">{row.reason}</p>
 						</li>

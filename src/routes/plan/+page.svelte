@@ -107,9 +107,9 @@
 	const isSession = $derived(advice?.kind === 'session');
 	/** A whole session waits for its answer; then nothing else on the page is amber. */
 	const proposed = $derived(isSession && advice!.items.some(({ status }) => status === 'open'));
-	/** Only a plan without exercises; beside an opinion too. */
+	/** Until there is enough for an opinion, which only Claude gives; beside one too. */
 	const canPlan = $derived(
-		plan.items.length === 0 &&
+		plan.items.length < (data.useClaude ? ENOUGH_TO_REVIEW : MAX_ITEMS) &&
 			(advice === null
 				? data.advice === null || hiddenId !== undefined
 				: !isSession && advice.status !== 'pending')
@@ -216,8 +216,7 @@
 	{#if canPlan}
 		<ClaudeButton
 			onclick={() => void ask('session')}
-			text="Planifică"
-			label={data.useClaude ? 'Planifică sesiunea cu Claude' : 'Planifică sesiunea'}
+			text={data.useClaude ? 'Sugestii AI' : 'Sugestii'}
 		/>
 	{/if}
 

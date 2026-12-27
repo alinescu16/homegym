@@ -192,7 +192,7 @@ test.describe('the page of the plan', () => {
 		await open(page, '/');
 		await page.getByRole('link', { name: 'Planifică o sesiune' }).tap();
 		await expect(page).toHaveURL('/plan');
-		await expect(button(page, 'Planifică sesiunea cu Claude')).toHaveText('Planifică');
+		await expect(button(page, 'Sugestii AI')).toBeVisible();
 		await expectAccessible(page);
 		expect(stored(server)).toBeNull();
 

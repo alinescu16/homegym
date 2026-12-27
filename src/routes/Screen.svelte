@@ -9,7 +9,6 @@
 	import { openClock } from '#lib/client/logging.svelte.js';
 	import { Session } from '#lib/client/session.svelte.js';
 	import { logHref, startExercise } from '#lib/client/start.js';
-	import ClaudeButton from '#lib/components/app/ClaudeButton.svelte';
 	import DayCalendar from '#lib/components/app/DayCalendar.svelte';
 	import RoundButton from '#lib/components/app/RoundButton.svelte';
 	import DayHeader from '#lib/components/app/DayHeader.svelte';
@@ -153,19 +152,18 @@
 					{#if clock}<Clock {...clock} size="sm" plain {now} />{/if}
 				</Button>
 			{/if}
-			<div class="flex flex-wrap gap-3">
-				<ClaudeButton href="/completeaza" text="Sugestii" label="Sugestii pentru azi" />
-				{#if !hasSession}
-					<Button
-						variant="secondary"
-						href="/plan"
-						class="grow border-input text-muted-foreground md:max-w-75"
-					>
-						Planifică o sesiune
-					</Button>
-				{/if}
-			</div>
-			{#if hasSession}<PlanCard {session} credit={muscles.length === 0} />{/if}
+			{#if hasSession}
+				<PlanCard {session} credit={muscles.length === 0} />
+			{:else}
+				<!-- White on black: in grey it looks as if it can't be pressed. -->
+				<Button
+					variant="outline"
+					href="/plan"
+					class="w-full border-foreground md:max-w-75 dark:border-foreground dark:bg-transparent"
+				>
+					Planifică o sesiune
+				</Button>
+			{/if}
 		</div>
 
 		{#if recent.length}

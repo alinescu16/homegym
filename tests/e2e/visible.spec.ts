@@ -176,24 +176,18 @@ test('a swipe that is broken off or follows at once leaves a whole screen', asyn
 	await expectDrawn(page, names[pathname]);
 });
 
-test('"Planifică o sesiune" takes the width that "Sugestii" leaves, on wide screens up to 300 px', async ({
+test('"Planifică o sesiune" takes the whole width, on wide screens up to 300 px', async ({
 	page
 }) => {
 	await page.goto('/', { waitUntil: 'networkidle' });
 	const plan = page.getByRole('link', { name: 'Planifică o sesiune' });
-	const advice = page.getByRole('link', { name: 'Sugestii pentru azi' });
 	for (const width of [360, 767, 820, 1280]) {
 		await page.setViewportSize({ width, height: 800 });
-		const [left, right, row] = [await box(advice), await box(plan), await box(plan.locator('..'))];
-		expect(right.y).toBe(left.y);
-		expect(right.height).toBe(left.height);
-		if (width < 768) expect(right.x + right.width).toBeCloseTo(row.x + row.width, 0);
-		else expect(right.width).toBeCloseTo(Math.min(300, row.x + row.width - right.x), 0);
-		expect(right.x - left.x - left.width).toBeCloseTo(12, 0);
+		const [button, row] = [await box(plan), await box(plan.locator('..'))];
+		expect(button.x).toBeCloseTo(row.x, 0);
+		expect(button.width).toBeCloseTo(width < 768 ? row.width : Math.min(300, row.width), 0);
 	}
-	// Too narrow for both: each on a row of its own, whole.
 	await page.setViewportSize({ width: 320, height: 800 });
 	await page.addStyleTag({ content: 'html { font-size: 24px }' });
 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
-	expect((await box(plan)).height).toBe((await box(advice)).height);
 });

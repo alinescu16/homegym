@@ -15,7 +15,8 @@ const test = base.extend<{ fake: FakeClaude }>({
 });
 test.setTimeout(60_000);
 
-const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
+const button = (page: Page, name: string | RegExp) =>
+	page.getByRole('button', { name, exact: true });
 const useIt = (page: Page) => page.getByRole('switch', { name: 'Folosește Claude' });
 const open = (page: Page, path: string) => page.goto(path, { waitUntil: 'networkidle' });
 
@@ -25,8 +26,8 @@ async function seedPlan(url: string): Promise<void> {
 	expect((await send(url, 'PUT', `/api/plans/${randomUUID()}`, plan)).status).toBe(200);
 }
 const byRules = async (page: Page) => {
-	await open(page, '/completeaza');
-	await button(page, 'Propune exerciții').tap();
+	await open(page, '/plan');
+	await button(page, /^Sugestii( AI)?$/).tap();
 	await expect(page.getByRole('heading', { name: 'Propunerea aplicației' })).toBeVisible();
 	await expect(button(page, 'Acceptă tot și începe')).toBeVisible();
 };
@@ -92,6 +93,7 @@ test('without Claude Code on the laptop', async ({ page, server }) => {
 	await expect(page.getByText(MISSING)).toBeVisible();
 	await byRules(page);
 	await expect(page.getByText(MISSING)).toBeVisible();
+	await button(page, 'Ascunde').tap();
 	await seedPlan(server.url);
 	await open(page, '/plan');
 	await button(page, 'Cere părerea lui Claude').tap();

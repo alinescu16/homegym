@@ -202,7 +202,7 @@ test.describe('the whole session', () => {
 		await expect.poll(() => stored(server)).toEqual([]);
 		await planOne(page).tap();
 		await expect(page).toHaveURL('/plan');
-		await expect(button(page, /^Planifică sesiunea/)).toBeVisible();
+		await expect(button(page, 'Sugestii AI')).toBeVisible();
 		await button(page, 'Anulează').tap();
 		// The message still fades out, but its button is gone at once.
 		await expect(button(page, 'Anulează')).toHaveCount(0, { timeout: 100 });
@@ -233,12 +233,12 @@ test.describe('the whole session', () => {
 
 		await expect.poll(() => stored(server)).toHaveLength(2);
 		await open(page, '/plan');
-		await expect(button(page, /^Planifică sesiunea/)).toHaveCount(0);
+		await expect(button(page, 'Sugestii AI')).toHaveCount(0);
 		await button(page, 'Mai multe').tap();
 		await page.getByRole('menuitem', { name: 'Șterge sesiunea' }).tap();
 		await expect(planRows(page)).toHaveCount(0);
-		await expect(button(page, /^Planifică sesiunea/)).toBeVisible();
-		await expect(button(page, /sesiunea/)).toHaveCount(1);
+		await expect(button(page, 'Sugestii AI')).toBeVisible();
+		await expect(button(page, /sesiunea/)).toHaveCount(0);
 		await button(page, 'Anulează').tap();
 		await expect(planRows(page)).toHaveCount(2);
 
@@ -369,8 +369,7 @@ test('"+" is as amber without exercises, and asking Claude is only an edge', asy
 	await open(page, '/plan');
 	const amber = (await colour(page.getByRole('link', { name: 'Adaugă exerciții' })))
 		.backgroundColor;
-	const ask = button(page, /^Planifică sesiunea/);
-	await expect(ask).toHaveText('Planifică');
+	const ask = button(page, 'Sugestii AI');
 	expect(await colour(ask)).toEqual({
 		backgroundColor: 'rgba(0, 0, 0, 0)',
 		borderColor: amber,
@@ -382,16 +381,18 @@ test('"+" is as amber without exercises, and asking Claude is only an edge', asy
 	await open(page, '/');
 	const plus = await colour(page.getByRole('link', { name: 'Adaugă exercițiu' }));
 	expect(plus.backgroundColor).toBe(amber);
-	expect((await colour(page.getByRole('link', { name: 'Sugestii pentru azi' }))).color).toBe(amber);
 	const plan = page.getByRole('link', { name: 'Planifică o sesiune' });
-	expect(Object.values(await colour(plan))).not.toContain(amber);
+	// White: in grey it looked as if it couldn't be pressed.
+	const { borderColor, color } = await colour(plan);
+	const white = await page.evaluate(() => getComputedStyle(document.body).color);
+	expect([borderColor, color]).toEqual([white, white]);
 	await expect(plan.locator('svg')).toHaveCount(0);
 });
 
 test('"+" is the amber one, play is grey with an amber edge above it', async ({ page, server }) => {
 	await seedPlan(server, three());
 	await open(page, '/plan');
-	await expect(button(page, /^Planifică sesiunea/)).toHaveCount(0);
+	await expect(button(page, 'Sugestii AI')).toHaveCount(0);
 	const plus = page.getByRole('link', { name: 'Adaugă exerciții' });
 	const play = button(page, 'Începe sesiunea');
 	const look = (one: Locator) =>

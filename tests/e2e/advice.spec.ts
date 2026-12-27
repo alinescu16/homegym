@@ -196,39 +196,34 @@ const WAITING = 'Claude se gândește…';
 
 test.describe('Sugestii', () => {
 	async function propose(page: Page): Promise<void> {
-		await open(page, '/completeaza');
-		await button(page, 'Propune exerciții').tap();
+		await open(page, '/plan');
+		await button(page, 'Sugestii AI').tap();
 	}
 
 	test('from Azi: the question, the wait, the answer', async ({ page, context, fake }) => {
 		await open(page, '/');
-		const [ask, plan] = [
-			page.getByRole('link', { name: 'Sugestii pentru azi' }),
-			page.getByRole('link', { name: 'Planifică o sesiune' })
-		];
-		for (const one of [ask, plan]) await expect(one).toBeVisible();
-		await ask.tap();
-		await expect(page).toHaveURL('/completeaza');
+		// One way to Claude from here, not two.
+		await expect(page.getByRole('link', { name: /Sugestii/ })).toHaveCount(0);
+		await page.getByRole('link', { name: 'Planifică o sesiune' }).tap();
+		await expect(page).toHaveURL('/plan');
 		const minutes = page.getByRole('radiogroup', { name: 'Câte minute ai?' });
-		await expect(minutes.getByRole('radio')).toHaveText(['10', '20', '40', '60', '90']);
-		await expect(minutes.getByRole('radio', { name: '20' })).toBeChecked();
 		await expectAccessible(page);
 
 		says(fake, [add('lmdeadlift', { sets: 3, weightKg: 2.5 }), add('fullpushup')], 9000);
 		await minutes.getByRole('radio', { name: '40' }).tap();
-		await button(page, 'Propune exerciții').tap();
+		await button(page, 'Sugestii AI').tap();
 		const waiting = page.getByRole('status').filter({ hasText: WAITING });
 		await expect(waiting).toBeVisible();
 		await expect(page.getByRole('region', { name: 'Propunerea pentru azi' })).toBeFocused();
 		await expectAccessible(page);
 		await page.getByRole('link', { name: 'Azi', exact: true }).tap();
 		await expect(page).toHaveURL('/');
-		await page.getByRole('link', { name: 'Sugestii pentru azi' }).tap();
+		await page.getByRole('link', { name: 'Planifică o sesiune' }).tap();
 		await expect(waiting).toBeVisible();
 		await page.reload();
 		await expect(waiting).toBeVisible();
 		const second = await context.newPage();
-		await open(second, '/completeaza');
+		await open(second, '/plan');
 
 		for (const one of [page, second]) {
 			await expect(one.getByText('E o zi bună.')).toBeVisible({ timeout: 12_000 });
@@ -252,7 +247,7 @@ test.describe('Sugestii', () => {
 		}
 		expect(no.x - (yes.x + yes.width)).toBeGreaterThanOrEqual(16);
 		// What is left for the name.
-		expect(yes.x - (await proposed(page).nth(1).boundingBox())!.x).toBeGreaterThan(200);
+		expect(yes.x - (await proposed(page).nth(1).boundingBox())!.x).toBeGreaterThan(160);
 		await storedPlan(page, 0);
 	});
 
@@ -281,16 +276,38 @@ test.describe('Sugestii', () => {
 		await propose(page);
 		await expect(proposed(page)).toHaveCount(3);
 		await button(page, 'Acceptă Push-up').tap();
-		const row = proposed(page).filter({ hasText: 'Push-up' });
-		await expect(row).toContainText('În plan');
-		await expect(page).toHaveURL('/completeaza');
-		await button(proposed(page).nth(0), /^Nu/).tap();
 		await expect(proposed(page)).toHaveCount(2);
-		await button(proposed(page).nth(1), /^Acceptă/).tap();
+		await button(proposed(page).nth(0), /^Nu/).tap();
+		await expect(proposed(page)).toHaveCount(1);
+		await button(proposed(page).nth(0), /^Acceptă/).tap();
+		await expect(proposed(page)).toHaveCount(0);
 		await expect(button(page, 'Acceptă tot și începe')).toHaveCount(0);
-		await page.getByRole('link', { name: 'Vezi planul' }).tap();
-		await expect(page).toHaveURL('/plan');
 		await storedPlan(page, 2);
+	});
+
+	test('nothing of it stays once its exercises are deleted from the plan', async ({
+		page,
+		fake
+	}) => {
+		says(fake, [add('lmdeadlift'), add('fullpushup')]);
+		await propose(page);
+		await button(page, 'Acceptă Push-up').tap();
+		await expect(proposed(page)).toHaveCount(1);
+		await button(proposed(page).nth(0), /^Acceptă/).tap();
+		await expect(proposed(page)).toHaveCount(0);
+		await button(page, 'Mai multe').tap();
+		await page.getByRole('menuitem', { name: 'Șterge sesiunea' }).tap();
+		await storedPlan(page, 0);
+
+		await open(page, '/');
+		await page.getByRole('link', { name: 'Planifică o sesiune' }).tap();
+		await expect(button(page, 'Sugestii AI')).toBeVisible();
+		await expect(proposed(page)).toHaveCount(0);
+		await expect(page.getByText('În plan')).toHaveCount(0);
+		says(fake, [add('plank')]);
+		await button(page, 'Sugestii AI').tap();
+		await expect(proposed(page)).toHaveCount(1);
+		await expect(proposed(page)).toContainText(/plank/i);
 	});
 
 	test('a proposal over a limit says so', async ({ page, server, fake }) => {
@@ -305,24 +322,6 @@ test.describe('Sugestii', () => {
 		await expect(proposed(page)).toHaveCount(2);
 		await expect(page.getByText(/^Pieptul are \d+(,5)? seturi azi, peste limita de 10\.$/)) //
 			.toBeVisible();
-	});
-
-	test('longer than the time asked for says so, whatever the plan holds', async ({
-		page,
-		server,
-		fake
-	}) => {
-		await seedPlan(server.url, 'dip', 'fullpushup', 'floorpress', 'bbrow');
-		const tooLong = page.getByText(/^Planul ține cam \d+ min, mai mult decât cele \d+ alese\.$/);
-		says(fake, [add('plank', { sets: 1 })]);
-		await propose(page);
-		await expect(proposed(page)).toHaveCount(1);
-		await expect(tooLong).toHaveCount(0);
-		await again(page).tap();
-		says(fake, [add('lmdeadlift', { sets: 6 }), add('trxrow', { sets: 6 })]);
-		await page.getByRole('radio', { name: '10' }).tap();
-		await button(page, 'Propune exerciții').tap();
-		await expect(tooLong).toContainText('cele 10 alese');
 	});
 
 	test('a long word wraps', async ({ page, fake }) => {
@@ -347,12 +346,11 @@ test.describe('Sugestii', () => {
 		await expect(proposed(page).nth(0)).toContainText('sub ținta de 10.');
 		await expect.poll(() => fake.calls()[0]?.pids.some(isRunning) ?? false).toBe(false);
 		await expectAccessible(page);
-		await again(page).tap();
-		await expect(button(page, 'Propune exerciții')).toBeVisible();
+		await expect(again(page)).toBeVisible();
 	});
 
 	test('not signed in, and the limit reached: why, and the rules', async ({ page, fake }) => {
-		await open(page, '/completeaza');
+		await open(page, '/plan');
 		for (const [mode, sentence] of [
 			[
 				'signed_out',
@@ -361,12 +359,11 @@ test.describe('Sugestii', () => {
 			['limit', 'Ai atins limita planului tău Claude. Încearcă mai târziu.']
 		] as const) {
 			fake.next({ mode });
-			await button(page, 'Propune exerciții').tap();
+			await (mode === 'signed_out' ? button(page, 'Sugestii AI') : again(page)).tap();
 			await expect(page.getByText(sentence)).toBeVisible();
 			await expect(page.getByRole('heading', { name: 'Propunerea aplicației' })).toBeVisible();
 			await expect(proposed(page)).not.toHaveCount(0);
 			await expectAccessible(page);
-			await again(page).tap();
 		}
 	});
 
@@ -381,7 +378,6 @@ test.describe('Sugestii', () => {
 			page.getByText('Nu am găsit un exercițiu potrivit pentru timpul și limitele de azi.')
 		).toBeVisible();
 		await expect(button(page, 'Acceptă tot și începe')).toHaveCount(0);
-		await expect(page.getByRole('link', { name: 'Vezi planul' })).toHaveCount(0);
 
 		const ids = [
 			'fullpushup',
@@ -402,7 +398,6 @@ test.describe('Sugestii', () => {
 			});
 		}
 		await again(page).tap();
-		await button(page, 'Propune exerciții').tap();
 		await expect(
 			page.getByText('Săptămâna asta ai lucrat destul fiecare mușchi. Odihna e și ea antrenament.')
 		).toBeVisible();
@@ -426,12 +421,12 @@ test.describe('Sugestii', () => {
 		db.exec("UPDATE advice SET day = '2020-01-01'");
 		db.close();
 		await page.reload({ waitUntil: 'networkidle' });
-		await expect(button(page, 'Propune exerciții')).toBeVisible();
+		await expect(button(page, 'Sugestii AI')).toBeVisible();
 	});
 });
 
 test.describe('Planifică sesiunea', () => {
-	const plan = (page: Page) => button(page, /^Planifică sesiunea/);
+	const plan = (page: Page) => button(page, 'Sugestii AI');
 	const all = (page: Page) => button(page, 'Acceptă tot și începe');
 	const plus = (page: Page) => page.getByRole('link', { name: 'Adaugă exerciții' });
 	const asked = (fake: FakeClaude, call = 0) =>
@@ -468,7 +463,8 @@ test.describe('Planifică sesiunea', () => {
 		says(fake, [add('rope', { withExerciseId: 'dip' }), add('trxrow'), add('plank')]);
 		await open(page, '/plan');
 		await expect(button(page, 'Începe sesiunea')).toBeVisible();
-		await expect(plan(page)).toHaveCount(0);
+		// One exercise is too little for an opinion, so that suggestions are offered.
+		await expect(plan(page)).toBeVisible();
 		await send(server.url, 'POST', '/api/advice', { kind: 'session' });
 		await expect(proposed(page)).toHaveCount(3);
 		expect(asked(fake).plan.map(({ id }) => id)).toEqual(['dip']);

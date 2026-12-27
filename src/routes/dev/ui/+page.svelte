@@ -142,8 +142,8 @@
 	const ADVICE: Advice[] = [
 		{
 			...REVIEW,
-			id: 'complete',
-			kind: 'complete',
+			id: 'session',
+			kind: 'session',
 			minutes: 20,
 			status: 'pending',
 			source: null,
