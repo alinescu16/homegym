@@ -67,6 +67,7 @@ const ALL = Object.fromEntries(
 		exercise('jump', { pattern: 'squat', explosive: true, mainMuscles: ['glutes'] }),
 		exercise('bridge', { pattern: 'hinge', mainMuscles: ['glutes'] }),
 		exercise('curl', { pattern: 'arms', mainMuscles: ['biceps'] }),
+		exercise('kegel', { mainMuscles: ['pelvic'] }),
 		exercise('jog', {
 			pattern: 'cardio',
 			logType: 'time',
@@ -180,6 +181,12 @@ test('how a muscle and its sets are said', () => {
 	expect(muscleSentence('quads', 'has', 10.5)).toBe('Coapsele (față) au 10,5 seturi');
 	expect(muscleSentence('calves', 'has', 20.5)).toBe('Gambele au 20,5 seturi');
 	expect(muscleSentence('core', 'has', 0.5)).toBe('Abdomenul are 0,5 seturi');
+});
+
+test('the pelvic floor may be trained every day', () => {
+	const kegel = [{ exerciseId: 'kegel', sets: 15 }];
+	expect(volume(kegel, musclesOf).pelvic).toBe(15);
+	expect(checkRules(input({ 0: kegel, 1: kegel, 2: kegel, 3: kegel }))).toEqual([]);
 });
 
 describe('one muscle', () => {

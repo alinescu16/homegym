@@ -4383,5 +4383,140 @@
 		"easier": "The roller with the smallest plate",
 		"harder": "Wrist roller, arms straight",
 		"hiddenByDefault": false
+	},
+	"kegelhold": {
+		"name": "Kegel hold, lying",
+		"styles": [
+			"body"
+		],
+		"gear": [],
+		"area": "pelvic",
+		"level": 1,
+		"dose": "3 × 8 to 10 holds of 3 s, 3 s rest",
+		"benefit": "The easiest way to find and train the muscles that hold the bladder and bowel closed.",
+		"steps": [
+			"Lie on your back with your knees bent. Belly, thighs and buttocks stay loose.",
+			"Breathe out and tighten as if you were stopping gas and urine at the same time. You should feel a lift up and in.",
+			"Hold while you keep breathing, then let go completely before the next one. Don’t practise while you urinate."
+		],
+		"easier": "Hold for 1 to 2 seconds",
+		"harder": "Add a second each week, up to 10 s, with a rest just as long",
+		"hiddenByDefault": false
+	},
+	"kegelsit": {
+		"name": "Kegel hold, sitting",
+		"styles": [
+			"body"
+		],
+		"gear": [],
+		"area": "pelvic",
+		"level": 1,
+		"dose": "3 × 8 to 10 holds of 3 to 5 s",
+		"benefit": "The next step after lying down, and you can do it at your desk without anyone noticing.",
+		"steps": [
+			"Sit tall on a firm chair or bench, feet flat, knees slightly apart.",
+			"Breathe out and lift the pelvic floor away from the seat. Don’t rise by squeezing your buttocks.",
+			"Hold and keep breathing, then feel it sink back to the seat."
+		],
+		"easier": "Kegel hold, lying",
+		"harder": "Build up to 10 s holds",
+		"hiddenByDefault": false
+	},
+	"kegelstand": {
+		"name": "Kegel hold, standing",
+		"styles": [
+			"body"
+		],
+		"gear": [],
+		"area": "pelvic",
+		"level": 2,
+		"dose": "3 × 8 to 10 holds of 5 s",
+		"benefit": "Here the muscles work against gravity, as they do all day.",
+		"steps": [
+			"Stand with your feet under your hips, knees soft, weight on both feet.",
+			"Breathe out, tighten and lift. Your belly and buttocks stay loose.",
+			"Hold and breathe, then let go fully."
+		],
+		"easier": "Kegel hold, sitting",
+		"harder": "Build up to 10 s holds, or do them while walking",
+		"hiddenByDefault": false
+	},
+	"kegelquick": {
+		"name": "Quick Kegels, sitting",
+		"styles": [
+			"body"
+		],
+		"gear": [],
+		"area": "pelvic",
+		"level": 1,
+		"dose": "3 × 10 quick squeezes",
+		"benefit": "Trains the fast fibres that must react when you cough, sneeze or lift something.",
+		"steps": [
+			"Sit tall, feet flat, shoulders loose.",
+			"Squeeze hard for about a second, then let go completely.",
+			"Each squeeze starts from fully relaxed. Stop when they get weak or sloppy."
+		],
+		"easier": "Do 5 at a time",
+		"harder": "Do them standing",
+		"hiddenByDefault": false
+	},
+	"kegelbridge": {
+		"name": "Glute bridge with Kegel",
+		"styles": [
+			"body"
+		],
+		"gear": [],
+		"area": "pelvic",
+		"level": 2,
+		"dose": "3 × 6 to 8, hold 3 s at the top",
+		"benefit": "Joins the pelvic floor with the muscles around the hips.",
+		"steps": [
+			"Lie on your back, knees bent, feet flat. Breathe in.",
+			"Breathe out, tighten the pelvic floor first, then lift your hips.",
+			"Hold and keep breathing, lower slowly, and let go only when you are down."
+		],
+		"easier": "Glute bridge without the squeeze",
+		"harder": "Hold for 5 to 10 s at the top",
+		"hiddenByDefault": false
+	},
+	"kegelrise": {
+		"name": "Stand up with Kegel",
+		"styles": [
+			"body",
+			"func"
+		],
+		"gear": [],
+		"area": "pelvic",
+		"level": 2,
+		"dose": "3 × 6 to 8",
+		"benefit": "Teaches the squeeze before effort, which you will use for squats, deadlifts and every heavy lift.",
+		"steps": [
+			"Sit near the front of a bench or firm chair, feet under your knees.",
+			"Tighten the pelvic floor, then breathe out as you stand up.",
+			"Let go once you stand, then sit back down slowly."
+		],
+		"easier": "Squeeze first, then use your hands to help",
+		"harder": "Take a pause just above the seat",
+		"hiddenByDefault": false
+	},
+	"pelvicdrop": {
+		"name": "Pelvic floor release with belly breathing",
+		"styles": [
+			"body",
+			"move"
+		],
+		"gear": [],
+		"area": "pelvic",
+		"level": 1,
+		"dose": "5 to 10 slow breaths",
+		"benefit": "A muscle that never lets go gets tight and tired. Do this after every Kegel session.",
+		"steps": [
+			"Lie on your back with your knees bent and your jaw loose.",
+			"Breathe in through your nose so your belly rises, and let the pelvic floor sink. Don’t push.",
+			"Breathe out slowly and let everything come back by itself, without a squeeze."
+		],
+		"easier": "Put a pillow under your head and knees",
+		"harder": "Do it sitting, during the day",
+		"hiddenByDefault": false
 	}
 }

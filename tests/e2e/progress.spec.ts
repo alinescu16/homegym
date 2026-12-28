@@ -2,7 +2,7 @@ import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import type { Locator, Page } from '@playwright/test';
 import { addDays, atTime, dayOf, weekOf } from '../../src/lib/domain/day';
-import { MUSCLE_LABELS, MUSCLES } from '../../src/lib/domain/exercise';
+import { LIMITED_MUSCLES, MUSCLE_LABELS } from '../../src/lib/domain/exercise';
 import { formatDate } from '../../src/lib/domain/format';
 import { seedYears } from '../../src/lib/server/db/seed-years';
 import { expect, test } from './fixtures';
@@ -354,7 +354,7 @@ test.describe('the figures', () => {
 		});
 		await open(page);
 		const rows = section(page, 'Mușchi').getByRole('link');
-		await expect(rows).toHaveCount(MUSCLES.length);
+		await expect(rows).toHaveCount(LIMITED_MUSCLES.length);
 		await expect(
 			section(page, 'Mușchi').getByRole('link', { name: 'Biceps, 25 de seturi din 10' })
 		).toBeVisible();
@@ -364,7 +364,7 @@ test.describe('the figures', () => {
 		const names = await rows.evaluateAll((links) => links.map((link) => link.textContent));
 		const sets = names.map((name) => Number(/([\d,]+)/.exec(name)![1].replace(',', '.')));
 		expect(sets).toEqual([...sets].sort((a, b) => a - b));
-		const labels = MUSCLES.map((muscle) => MUSCLE_LABELS[muscle]);
+		const labels = LIMITED_MUSCLES.map((muscle) => MUSCLE_LABELS[muscle]);
 		const zeros = names.filter((_, n) => sets[n] === 0).map((name) => name.trim().split(', ')[0]);
 		expect(zeros).toEqual(labels.filter((label) => zeros.includes(label)));
 

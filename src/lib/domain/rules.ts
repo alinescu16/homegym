@@ -1,6 +1,12 @@
 import { addDays, weekOf } from './day.js';
 import { EQUIPMENT_LABELS } from './equipment.js';
-import { MUSCLES, type ExerciseSummary, type Muscle, type Pattern } from './exercise.js';
+import {
+	LIMITED_MUSCLES,
+	MUSCLES,
+	type ExerciseSummary,
+	type Muscle,
+	type Pattern
+} from './exercise.js';
 import { formatKg } from './format.js';
 import { liveSets, type EntryWithSets } from './log.js';
 import type { Load } from './plates.js';
@@ -102,6 +108,7 @@ const SUBJECTS: Record<Muscle, { name: string; plural: boolean }> = {
 	triceps: { name: 'Tricepsul', plural: false },
 	forearms: { name: 'Antebrațele', plural: true },
 	core: { name: 'Abdomenul', plural: false },
+	pelvic: { name: 'Planșeul pelvin', plural: false },
 	quads: { name: 'Coapsele (față)', plural: true },
 	hamstrings: { name: 'Coapsele (spate)', plural: true },
 	glutes: { name: 'Fesierii', plural: true },
@@ -228,7 +235,7 @@ function checkVolume(input: RulesInput): Warning[] {
 	];
 
 	return checks.flatMap(({ id, isOver, text }) =>
-		MUSCLES.flatMap((muscle): Warning[] => {
+		LIMITED_MUSCLES.flatMap((muscle): Warning[] => {
 			const all = planned.reduce((sum, { adds }) => sum + adds[muscle], 0);
 			if (!isOver(muscle, all)) return [];
 			let added = 0;
@@ -265,7 +272,7 @@ function checkGrowth(input: RulesInput): Warning[] {
 		const first = addDays(monday, -7 * (index + 1));
 		return between(first, addDays(first, 6));
 	})
-		.filter((week) => MUSCLES.some((muscle) => week[muscle] > 0))
+		.filter((week) => LIMITED_MUSCLES.some((muscle) => week[muscle] > 0))
 		.slice(0, USUAL_WEEKS);
 	if (usual.length < USUAL_WEEKS) return [];
 
@@ -273,7 +280,7 @@ function checkGrowth(input: RulesInput): Warning[] {
 	const day = between(today, today);
 	const planned = plannedVolume(input);
 	const grown = (items: typeof planned) =>
-		MUSCLES.flatMap((muscle) => {
+		LIMITED_MUSCLES.flatMap((muscle) => {
 			const added = items.reduce((sum, { adds }) => sum + adds[muscle], 0);
 			const sets = week[muscle] + added;
 			const before = usual.reduce((sum, past) => sum + past[muscle], 0) / USUAL_WEEKS;

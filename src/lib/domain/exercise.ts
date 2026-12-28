@@ -14,12 +14,16 @@ export const MUSCLES = [
 	'triceps',
 	'forearms',
 	'core',
+	'pelvic',
 	'quads',
 	'hamstrings',
 	'glutes',
 	'calves'
 ] as const;
 export type Muscle = (typeof MUSCLES)[number];
+
+/** Those with a weekly aim and limits: the pelvic floor is trained lightly, and may be every day. */
+export const LIMITED_MUSCLES: readonly Muscle[] = MUSCLES.filter((muscle) => muscle !== 'pelvic');
 
 export const MUSCLE_LABELS: Record<Muscle, string> = {
 	chest: 'Piept',
@@ -30,6 +34,7 @@ export const MUSCLE_LABELS: Record<Muscle, string> = {
 	triceps: 'Triceps',
 	forearms: 'Antebrațe',
 	core: 'Abdomen și trunchi',
+	pelvic: 'Planșeu pelvin',
 	quads: 'Coapse (față)',
 	hamstrings: 'Coapse (spate)',
 	glutes: 'Fesieri',

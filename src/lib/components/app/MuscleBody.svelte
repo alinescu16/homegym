@@ -23,7 +23,9 @@
 	let sideOf = new Map<string, boolean>();
 	let animation = 0;
 
-	const setsOf = $derived(new Map(muscles.map(({ muscle, sets }) => [muscle, sets])));
+	/** The pelvic floor lies inside: the model, seen from outside, doesn't show it. */
+	const outer = $derived(muscles.filter(({ muscle }) => muscle !== 'pelvic'));
+	const setsOf = $derived(new Map(outer.map(({ muscle, sets }) => [muscle, sets])));
 	const sides = $derived(
 		[true, false].flatMap((left) =>
 			spread(
@@ -53,14 +55,14 @@
 
 	/** The front, unless most of today's work is on the back. */
 	function facing(made: BodyView) {
-		const forward = muscles.reduce(
+		const forward = outer.reduce(
 			(sum, { muscle, sets }) => sum + sets * Math.cos(made.bestAngle(muscle)),
 			0
 		);
 		return forward >= 0 ? ASIDE : Math.PI + ASIDE;
 	}
 
-	$effect(() => view?.paint(Object.fromEntries(muscles.map(({ muscle, sets }) => [muscle, intensityColor(sets)])))); // prettier-ignore
+	$effect(() => view?.paint(Object.fromEntries(outer.map(({ muscle, sets }) => [muscle, intensityColor(sets)])))); // prettier-ignore
 	$effect(() => {
 		if (!view || !width || !height) return;
 		view.resize(width, height);
@@ -68,19 +70,19 @@
 	$effect(() => {
 		if (!view || !width || !height) return;
 		view.turn(angle);
-		const seen = view.marks(muscles.map(({ muscle }) => muscle));
+		const seen = view.marks(outer.map(({ muscle }) => muscle));
 		const chosen = balance(seen, sideOf);
 		sideOf = new Map(chosen.map(({ muscle, isLeft }) => [muscle, isLeft]));
 		marks = chosen;
 	});
 
 	/** Another day keeps the side that is seen, unless nothing of it shows from there. */
-	const names = $derived(muscles.map(({ muscle }) => muscle).join());
+	const names = $derived(outer.map(({ muscle }) => muscle).join());
 	$effect(() => {
 		if (!view || !names) return;
 		untrack(() => {
-			const seen = view!.marks(muscles.map(({ muscle }) => muscle));
-			if (seen.length === 0) turnTo(view!.bestAngle(muscles[0].muscle) + 0.0001);
+			const seen = view!.marks(outer.map(({ muscle }) => muscle));
+			if (seen.length === 0) turnTo(view!.bestAngle(outer[0].muscle) + 0.0001);
 		});
 	});
 
@@ -207,7 +209,7 @@
 				<button
 					type="button"
 					class="flex min-h-11 items-center gap-2 rounded-full border px-3 active:bg-muted"
-					disabled={!view}
+					disabled={!view || muscle === 'pelvic'}
 					onclick={() => view && turnTo(view.bestAngle(muscle) + 0.0001)}
 				>
 					<span
@@ -224,6 +226,10 @@
 			</li>
 		{/each}
 	</ul>
+{/if}
+
+{#if !failed && outer.length < muscles.length}
+	<p class="text-sm text-muted-foreground">Planșeul pelvin e în interior și nu se vede pe model.</p>
 {/if}
 
 {#if !failed}

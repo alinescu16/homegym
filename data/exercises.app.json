@@ -5038,5 +5038,139 @@
    "wristroll",
    "reversecurl"
   ]
+ },
+ "kegelhold": {
+  "logType": "reps",
+  "load": "none",
+  "eachSide": false,
+  "sets": 3,
+  "targetLow": 8,
+  "targetHigh": 10,
+  "restS": 30,
+  "mainMuscles": [
+   "pelvic"
+  ],
+  "helpMuscles": [],
+  "pattern": "other",
+  "heavy": false,
+  "explosive": false,
+  "countsSets": true,
+  "replaces": []
+ },
+ "kegelsit": {
+  "logType": "reps",
+  "load": "none",
+  "eachSide": false,
+  "sets": 3,
+  "targetLow": 8,
+  "targetHigh": 10,
+  "restS": 30,
+  "mainMuscles": [
+   "pelvic"
+  ],
+  "helpMuscles": [],
+  "pattern": "other",
+  "heavy": false,
+  "explosive": false,
+  "countsSets": true,
+  "replaces": []
+ },
+ "kegelstand": {
+  "logType": "reps",
+  "load": "none",
+  "eachSide": false,
+  "sets": 3,
+  "targetLow": 8,
+  "targetHigh": 10,
+  "restS": 30,
+  "mainMuscles": [
+   "pelvic"
+  ],
+  "helpMuscles": [],
+  "pattern": "other",
+  "heavy": false,
+  "explosive": false,
+  "countsSets": true,
+  "replaces": []
+ },
+ "kegelquick": {
+  "logType": "reps",
+  "load": "none",
+  "eachSide": false,
+  "sets": 3,
+  "targetLow": 10,
+  "targetHigh": 10,
+  "restS": 30,
+  "mainMuscles": [
+   "pelvic"
+  ],
+  "helpMuscles": [],
+  "pattern": "other",
+  "heavy": false,
+  "explosive": false,
+  "countsSets": true,
+  "replaces": []
+ },
+ "kegelbridge": {
+  "logType": "reps",
+  "load": "none",
+  "eachSide": false,
+  "sets": 3,
+  "targetLow": 6,
+  "targetHigh": 8,
+  "restS": 60,
+  "mainMuscles": [
+   "pelvic",
+   "glutes"
+  ],
+  "helpMuscles": [
+   "hamstrings",
+   "core"
+  ],
+  "pattern": "hinge",
+  "heavy": false,
+  "explosive": false,
+  "countsSets": true,
+  "replaces": []
+ },
+ "kegelrise": {
+  "logType": "reps",
+  "load": "none",
+  "eachSide": false,
+  "sets": 3,
+  "targetLow": 6,
+  "targetHigh": 8,
+  "restS": 60,
+  "mainMuscles": [
+   "pelvic",
+   "quads"
+  ],
+  "helpMuscles": [
+   "glutes",
+   "hamstrings"
+  ],
+  "pattern": "squat",
+  "heavy": false,
+  "explosive": false,
+  "countsSets": true,
+  "replaces": []
+ },
+ "pelvicdrop": {
+  "logType": "reps",
+  "load": "none",
+  "eachSide": false,
+  "sets": 1,
+  "targetLow": 5,
+  "targetHigh": 10,
+  "restS": 15,
+  "mainMuscles": [
+   "pelvic"
+  ],
+  "helpMuscles": [],
+  "pattern": "mobility",
+  "heavy": false,
+  "explosive": false,
+  "countsSets": false,
+  "replaces": []
  }
 }

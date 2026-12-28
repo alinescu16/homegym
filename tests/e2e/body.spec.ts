@@ -57,3 +57,24 @@ test('without WebGL the list of muscles stays', async ({ page }) => {
 	await expect(region.locator('[data-body]')).toHaveCount(0);
 	await expect(region.getByRole('listitem').filter({ hasText: 'Piept' })).toBeVisible();
 });
+
+test('the pelvic floor is counted, and said not to be on the model', async ({ page, server }) => {
+	const region = page.getByRole('region', { name: 'Mușchi lucrați' });
+	const note = region.getByText('Planșeul pelvin e în interior și nu se vede pe model.');
+	await expect(note).toHaveCount(0);
+	await seedEntry(server.url, {
+		exerciseId: 'kegelhold',
+		startedAt: Date.now() - 30_000,
+		finished: true,
+		sets: Array.from({ length: 12 }, () => ({ reps: 10 }))
+	});
+	await page.reload();
+	await expect(page.locator('[data-body] circle').first()).toBeVisible({ timeout: 20_000 });
+	await expect(note).toBeVisible();
+	await expect(region.getByRole('button', { name: /^Planșeu pelvin 12/ })).toBeDisabled();
+	await expect(page.locator('[data-body] p').filter({ hasText: 'Planșeu' })).toHaveCount(0);
+	// Trained lightly, and every day: no limit is said to be passed.
+	await expect(page.getByText(/^Planșeul pelvin are/)).toHaveCount(0);
+	await expectAccessible(page);
+	await expectNoSidewaysScroll(page);
+});

@@ -1,5 +1,5 @@
 import type { AdviceDraft, Allowed } from './advice.js';
-import { MUSCLES, type Muscle, type Pattern } from './exercise.js';
+import { LIMITED_MUSCLES, MUSCLES, type Muscle, type Pattern } from './exercise.js';
 import { itemSeconds, muscleSentence, volume, type Limits } from './rules.js';
 
 /** Exercises that complete the day, chosen without Claude. */
@@ -69,7 +69,9 @@ export function completeByRules({
 		const { exercise } = one;
 		if (picks.some((pick) => pick.exercise.pattern === exercise.pattern)) return null;
 		const missing = (muscle: Muscle) => limits.weekAim - weekNow[muscle];
-		const [muscle] = exercise.mainMuscles.toSorted((a, b) => missing(b) - missing(a));
+		const [muscle] = exercise.mainMuscles
+			.filter((one) => LIMITED_MUSCLES.includes(one))
+			.sort((a, b) => missing(b) - missing(a));
 		if (muscle === undefined || missing(muscle) <= 0) return null;
 
 		const secondsOf = (sets: number) => itemSeconds({ ...exercise, exercise, sets });
@@ -78,9 +80,14 @@ export function completeByRules({
 		if (secondsOf(sets) > left) return null;
 
 		const adds = addsOf(one, sets);
-		const isTooMuch = MUSCLES.some((m) => adds[m] > 0 && dayNow[m] + adds[m] > limits.dayMax);
+		const isTooMuch = LIMITED_MUSCLES.some(
+			(m) => adds[m] > 0 && dayNow[m] + adds[m] > limits.dayMax
+		);
 		if (isTooMuch) return null;
-		const filled = MUSCLES.reduce((sum, m) => sum + Math.min(adds[m], Math.max(0, missing(m))), 0);
+		const filled = LIMITED_MUSCLES.reduce(
+			(sum, m) => sum + Math.min(adds[m], Math.max(0, missing(m))),
+			0
+		);
 		const rank = [
 			Number(exercise.use === 'rare'),
 			Number(!MAIN_PATTERNS.includes(exercise.pattern)),
@@ -132,7 +139,8 @@ export function nothingText(
 	limits: Limits,
 	trained: Iterable<Muscle>
 ): string {
-	return [...trained].every((muscle) => week[muscle] >= limits.weekAim)
+	const wanted = new Set(trained);
+	return LIMITED_MUSCLES.every((muscle) => !wanted.has(muscle) || week[muscle] >= limits.weekAim)
 		? 'Săptămâna asta ai lucrat destul fiecare mușchi. Odihna e și ea antrenament.'
 		: 'Nu am găsit un exercițiu potrivit pentru timpul și limitele de azi.';
 }

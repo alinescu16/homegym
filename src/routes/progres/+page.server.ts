@@ -1,5 +1,5 @@
 import { addDays, dayOf, weekOf } from '#lib/domain/day.js';
-import { MUSCLES } from '#lib/domain/exercise.js';
+import { LIMITED_MUSCLES } from '#lib/domain/exercise.js';
 import { musclesIn } from '#lib/domain/plan-check.js';
 import { weekNumbers } from '#lib/domain/progress.js';
 import { dayCounts, volume } from '#lib/domain/rules.js';
@@ -40,7 +40,7 @@ export const load: PageServerLoad = ({ url, untrack }) => {
 		firstDay,
 		week: { now: weekNumbers(week, lately), before: weekNumbers(weekBefore, lately) },
 		/** Over the last 7 days, the least worked first. */
-		muscles: MUSCLES.map((muscle) => ({ muscle, sets: sets[muscle] })).sort(
+		muscles: LIMITED_MUSCLES.map((muscle) => ({ muscle, sets: sets[muscle] })).sort(
 			(a, b) => a.sets - b.sets
 		),
 		aim: limits.weekAim,

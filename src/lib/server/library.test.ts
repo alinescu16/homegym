@@ -16,7 +16,7 @@ const find = (id: string) => listExercises(db).find((exercise) => exercise.id ==
 
 test('the catalog is merged once, in its order', () => {
 	expect(catalog()).toBe(catalog());
-	expect(catalog().size).toBe(215);
+	expect(catalog().size).toBe(222);
 	expect(listExercises(db).map(({ id }) => id)).toEqual([...catalog().keys()]);
 });
 
@@ -67,7 +67,7 @@ test('the texts come only with one exercise', () => {
 test('unknown ids change nothing', () => {
 	setPrefs(db, 'ghost', { hidden: false });
 	expect(getPrefs(db).size).toBe(1);
-	expect(listExercises(db)).toHaveLength(215);
+	expect(listExercises(db)).toHaveLength(222);
 	expect(getExercise(db, 'ghost')).toBeUndefined();
 	expect(getExercise(db, 'constructor')).toBeUndefined();
 });

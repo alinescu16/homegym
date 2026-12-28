@@ -1982,5 +1982,75 @@
   ],
   "easier": "Rola cu cel mai mic disc",
   "harder": "Wrist roller, arms straight"
+ },
+ "kegelhold": {
+  "benefit": "Cel mai simplu mod de a găsi și antrena mușchii care țin închise vezica și intestinul.",
+  "steps": [
+   "Întinde-te pe spate, cu genunchii îndoiți. Burta, coapsele și fesierii rămân relaxați.",
+   "Expiră și strânge ca și cum ai opri în același timp gazele și urina. Ar trebui să simți cum se ridică ceva înăuntru, în sus.",
+   "Ține 3 secunde și respiră în continuare, apoi relaxează complet înainte de următoarea. Nu exersa în timp ce urinezi."
+  ],
+  "easier": "Ține 1–2 secunde",
+  "harder": "Adaugă o secundă pe săptămână, până la 10 s, cu o pauză la fel de lungă"
+ },
+ "kegelsit": {
+  "benefit": "Pasul de după varianta culcat. O poți face la birou, fără să observe nimeni.",
+  "steps": [
+   "Stai drept pe un scaun tare sau pe bancă, cu tălpile pe podea și genunchii puțin depărtați.",
+   "Expiră și ridică planșeul pelvin de pe scaun. Nu te înălța strângând fesierii.",
+   "Ține 3–5 secunde și respiră în continuare, apoi simte cum coboară înapoi pe scaun."
+  ],
+  "easier": "Kegel hold, lying",
+  "harder": "Ajungi treptat la 10 s"
+ },
+ "kegelstand": {
+  "benefit": "Aici mușchii lucrează împotriva gravitației, așa cum fac toată ziua.",
+  "steps": [
+   "Stai cu tălpile sub șolduri, genunchii moi și greutatea pe ambele picioare.",
+   "Expiră, strânge și ridică. Burta și fesierii rămân relaxați.",
+   "Ține 5 secunde și respiră, apoi relaxează complet."
+  ],
+  "easier": "Kegel hold, sitting",
+  "harder": "Ajungi treptat la 10 s sau le faci în timp ce mergi"
+ },
+ "kegelquick": {
+  "benefit": "Antrenează fibrele rapide, care trebuie să reacționeze când tușești, strănuți sau ridici ceva.",
+  "steps": [
+   "Stai drept, cu tălpile pe podea și umerii relaxați.",
+   "Strânge tare cam o secundă, apoi relaxează complet.",
+   "Fiecare strângere începe din relaxare completă. Oprește-te când devin slabe sau neclare."
+  ],
+  "easier": "Câte 5 odată",
+  "harder": "Fă-le din picioare"
+ },
+ "kegelbridge": {
+  "benefit": "Leagă planșeul pelvin de mușchii din jurul șoldurilor.",
+  "steps": [
+   "Întinde-te pe spate, cu genunchii îndoiți și tălpile pe podea. Inspiră.",
+   "Expiră, strânge întâi planșeul pelvin, apoi ridică șoldurile.",
+   "Ține 3 secunde și respiră în continuare, coboară încet și relaxează abia când ai ajuns jos."
+  ],
+  "easier": "Glute bridge, fără strângere",
+  "harder": "Ține 5–10 s sus"
+ },
+ "kegelrise": {
+  "benefit": "Te învață să strângi înainte de efort, lucru util la genuflexiuni, îndreptări și orice ridicare grea.",
+  "steps": [
+   "Stai spre marginea unei bănci sau a unui scaun tare, cu tălpile sub genunchi.",
+   "Strânge planșeul pelvin, apoi expiră în timp ce te ridici.",
+   "Relaxează când ești în picioare, apoi așază-te încet la loc."
+  ],
+  "easier": "Strânge întâi, apoi ajută-te cu mâinile",
+  "harder": "Fă o pauză chiar deasupra scaunului"
+ },
+ "pelvicdrop": {
+  "benefit": "Un mușchi care nu se relaxează niciodată devine încordat și obosit. Fă-l după fiecare sesiune Kegel.",
+  "steps": [
+   "Întinde-te pe spate, cu genunchii îndoiți și maxilarul relaxat.",
+   "Inspiră pe nas, ca să se ridice burta, și lasă planșeul pelvin să coboare. Nu împinge.",
+   "Expiră încet și lasă totul să revină singur, fără să strângi."
+  ],
+  "easier": "Pune o pernă sub cap și sub genunchi",
+  "harder": "Fă-l stând jos, în timpul zilei"
  }
 }

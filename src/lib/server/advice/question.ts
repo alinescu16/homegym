@@ -11,7 +11,7 @@ import type { completeByRules } from '../../domain/complete.js';
 import { addDays, dayOf } from '../../domain/day.js';
 import {
 	isSuggestable,
-	MUSCLES,
+	LIMITED_MUSCLES,
 	type ExerciseSummary,
 	type Muscle
 } from '../../domain/exercise.js';
@@ -254,7 +254,7 @@ export function buildContext(
 			sets: groupSets(entry)
 		})),
 		weeks: Array.from({ length: WEEKS }, (_, index) => volume(week(index * 7), musclesOf)).map(
-			(sets) => Object.fromEntries(MUSCLES.map((muscle: Muscle) => [muscle, sets[muscle]]))
+			(sets) => Object.fromEntries(LIMITED_MUSCLES.map((muscle: Muscle) => [muscle, sets[muscle]]))
 		),
 		aim: limits.weekAim,
 		dayLimit: limits.dayMax,

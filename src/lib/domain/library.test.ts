@@ -18,7 +18,7 @@ describe('the real files', () => {
 	test('have the default rest of their kind', () => {
 		const rest = (e: Exercise) => {
 			if (e.pattern === 'mobility') return 15;
-			if (e.pattern === 'cardio') return 30;
+			if (e.pattern === 'cardio' || e.mainMuscles.join() === 'pelvic') return 30;
 			if (e.heavy || e.explosive) return 120;
 			if (e.pattern === 'core') return 45;
 			if (e.pattern === 'arms' || e.load === 'none') return 60;
@@ -51,7 +51,7 @@ describe('the real files', () => {
 	test('link the easier and harder exercises', () => {
 		const find = (id: string) => exercises.find((e) => e.id === id);
 		expect(find('squat')).toMatchObject({ easierId: 'goblet', harderId: null });
-		expect(exercises.filter((e) => e.easierId)).toHaveLength(62);
+		expect(exercises.filter((e) => e.easierId)).toHaveLength(64);
 		expect(exercises.filter((e) => e.harderId)).toHaveLength(36);
 	});
 });

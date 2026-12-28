@@ -154,3 +154,14 @@ test('the reason has the numbers of the week as it is', () => {
 	});
 	expect(second.reason).toBe('Pieptul are 4,5 seturi săptămâna asta, sub ținta de 10.');
 });
+
+test('the pelvic floor has no weekly aim', () => {
+	const kegel = allow(made('kegel', { mainMuscles: ['pelvic'] }));
+	expect(ids([kegel])).toEqual([]);
+	const bridge = allow(made('bridge', { mainMuscles: ['pelvic', 'glutes'] }));
+	expect(ids([bridge], { day: sets(0, { pelvic: 30 }) })).toEqual(['bridge']);
+	expect(propose([bridge])[0].reason).toMatch(/^Fesierii/);
+	expect(nothingText(sets(10, { pelvic: 0 }), DEFAULT_LIMITS, MUSCLES)).toBe(
+		nothingText(sets(10), DEFAULT_LIMITS, MUSCLES)
+	);
+});
